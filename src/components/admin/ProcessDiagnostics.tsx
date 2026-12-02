@@ -30,6 +30,7 @@ const operationNames: Record<string, string> = {
   "Enable ADB [ META ]": "Enable ADB NVRAM",
   "Read ADB [ META ]": "Read ADB NVRAM",
   "Analyze AntiCrack [ TRANSSION ADB ]": "Analyze AntiCrack ADB",
+  "Remove Security Plugin V2 [ TRANSSION ADB ]": "Remove Security Plugin V2",
 };
 
 function download(report: Report) {
