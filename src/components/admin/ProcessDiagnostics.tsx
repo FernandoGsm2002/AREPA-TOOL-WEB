@@ -3,6 +3,8 @@ import { Activity, ChevronLeft, ChevronRight, Download, FileText, RefreshCw, Sea
 import { Button } from "@/components/ui/button";
 import { webApiFetch } from "@/lib/web-session";
 
+type Attachment = { name: string; sha256: string; size_bytes: number; created_at: string };
+
 type Report = {
   task_id: string;
   client_run_id: string;
@@ -14,6 +16,7 @@ type Report = {
   log_sha256: string;
   log_bytes: number;
   log_text?: string;
+  attachments?: Attachment[];
   created_at: string;
   username: string;
   email: string;
@@ -26,6 +29,7 @@ const operationNames: Record<string, string> = {
   "Remove Security Plugin [ INFINIX ADB ]": "SecPlugin New Method",
   "Enable ADB [ META ]": "Enable ADB NVRAM",
   "Read ADB [ META ]": "Read ADB NVRAM",
+  "Analyze AntiCrack [ TRANSSION ADB ]": "Analyze AntiCrack ADB",
 };
 
 function download(report: Report) {
@@ -74,6 +78,28 @@ export default function ProcessDiagnostics() {
       setSelected(response.report);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "No se pudo abrir el diagnóstico.");
+    } finally { setBusy(false); }
+  };
+
+  const openAttachment = async (name: string) => {
+    if (!selected) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await webApiFetch("/api/admin/operation-diagnostics/attachment", {
+        taskId: selected.task_id, name,
+      });
+      if (!response?.success) throw new Error(response?.error || "No se pudo descargar el adjunto.");
+      const binary = atob(response.data || "");
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo descargar el adjunto.");
     } finally { setBusy(false); }
   };
 
@@ -133,6 +159,7 @@ export default function ProcessDiagnostics() {
       <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-semibold">{selected.task_id} · {operationNames[selected.operation] || selected.operation}</h3><p className="text-muted-foreground mt-1 text-xs">{selected.device_model || "Sin lectura"} · {selected.username} · {new Date(selected.created_at).toLocaleString("es-PE")}</p></div><div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => download(selected)}><Download/>Descargar</Button><Button size="sm" variant="outline" onClick={() => setSelected(null)}>Cerrar</Button></div></div>
       {selected.error_message && <p className="text-destructive border-destructive/30 mt-4 rounded-lg border p-3 text-sm">{selected.error_message}</p>}
       {selected.details?.antiCrackAfter && <div className="border-border/60 bg-muted/30 mt-4 rounded-lg border p-3"><p className="text-sm font-medium">AntiCrack después del reinicio</p><p className="mt-1 font-mono text-xs break-all">{selected.details.antiCrackAfter}</p></div>}
+      {!!selected.attachments?.length && <div className="border-border/60 mt-4 rounded-lg border p-3"><p className="text-sm font-medium">Binarios capturados</p><div className="mt-2 grid gap-2">{selected.attachments.map(attachment => <div key={attachment.name} className="border-border/60 flex flex-wrap items-center justify-between gap-2 rounded-md border p-2"><span className="font-mono text-xs break-all">{attachment.name} · {attachment.size_bytes} bytes</span><Button size="sm" variant="outline" disabled={busy} onClick={() => void openAttachment(attachment.name)}><Download/>Descargar</Button></div>)}</div></div>}
       <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{Object.entries(selected.details || {}).map(([key, value]) => <div key={key} className="border-border/60 rounded-lg border p-3"><span className="text-muted-foreground text-xs">{key}</span><p className="mt-1 font-mono text-xs break-all">{value}</p></div>)}</div>
       <p className="text-muted-foreground mt-4 font-mono text-xs break-all">SHA-256 {selected.log_sha256} · {selected.log_bytes} bytes</p>
       <pre className="border-border/60 bg-background mt-3 max-h-[560px] overflow-auto rounded-lg border p-4 font-mono text-xs whitespace-pre-wrap">{selected.log_text}</pre>
