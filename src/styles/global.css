@@ -178,8 +178,11 @@
 .feature-panel h3 { font-family: 'Avenir Next', 'Segoe UI', sans-serif; font-size: 1.25rem; }
 .pricing-layout { display: grid; gap: 2rem; align-items: start; }
 .pricing-card { border: 1px solid rgb(246 177 44 / 50%); border-radius: 0; background: #141b24; box-shadow: 0 22px 60px rgb(0 0 0 / 25%); }
-.reseller-grid { display: grid; gap: 1rem; }
-.reseller-grid article { border-radius: 0; background: #111821; }
+.reseller-join { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin-top: 1rem; color: #b8c0c9; }
+.reseller-join a { color: #ffb268; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.reseller-join a:hover { color: #ffd09f; }
+.reseller-join a:focus-visible { outline: 2px solid #ffb268; outline-offset: 3px; }
+.reseller-grid { display: grid; gap: 1rem; margin-top: 2rem; }
 .reseller-grid article:hover { transform: translateY(-.2rem); }
 .reseller-grid .reseller-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid rgb(255 123 37 / 38%); border-radius: .9rem; background: radial-gradient(ellipse at 88% 8%, rgb(255 95 26 / 19%), transparent 42%), linear-gradient(135deg, #17100d, #0c1015 60%, #1c0d08); box-shadow: 0 12px 32px rgb(239 79 22 / 9%); }
 .reseller-card__art { position: relative; height: 8rem; overflow: hidden; background: radial-gradient(circle at center, rgb(255 154 79 / 13%), transparent 64%), #080808; }
@@ -189,7 +192,6 @@
 .reseller-card__name { margin-top: .7rem; color: #fff8f0; font-family: var(--font-sans); font-size: 1.35rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.15; overflow-wrap: anywhere; }
 .reseller-card__regions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
 .reseller-card__phone { margin-top: .7rem; color: #f7d8bd; font-size: .76rem; line-height: 1.4; overflow-wrap: anywhere; }
-.reseller-card__details { margin-top: .55rem; color: #cbbcae; font-size: .78rem; line-height: 1.4; overflow-wrap: anywhere; }
 .reseller-card__contact { width: 100%; margin-top: auto; padding-top: .8rem; }
 .reseller-card__contact > span { display: block; margin-bottom: .4rem; color: #cbbcae; font-size: .7rem; font-weight: 650; }
 .reseller-card__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
@@ -251,7 +253,6 @@
 .feature-panel { border-top-color: rgb(255 255 255 / 16%); background: #111821; }
 .feature-panel > div:first-child { background: #17202b; }
 .pricing-card { border-color: rgb(246 177 44 / 50%); background: #141b24; }
-.reseller-grid article { background: #111821; }
 .site-footer { border-top-color: rgb(255 255 255 / 9%); background: #090e14; }
 .site-body.christmas-site {
   position: relative;

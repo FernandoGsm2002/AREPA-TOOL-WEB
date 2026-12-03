@@ -1,0 +1,61 @@
+---
+import { Landmark } from "lucide-react";
+import { faPaypal } from "@fortawesome/free-brands-svg-icons";
+import type { ResellerPaymentMethod } from "@/lib/site-data";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  methods: ResellerPaymentMethod[];
+  locale: Locale;
+  heading: string;
+}
+
+const { methods, locale, heading } = Astro.props;
+const bankWord = locale === "en" ? "Banks" : "Bancos";
+const labels: Record<ResellerPaymentMethod, string> = {
+  binance: "Binance",
+  paypal: "PayPal",
+  bcp: "BCP",
+  yape: "Yape",
+  "banks-pe": `${bankWord} 🇵🇪`,
+  "banks-ar": `${bankWord} 🇦🇷`,
+  "banks-mx": `${bankWord} 🇲🇽`,
+  "banks-co": `${bankWord} 🇨🇴`,
+  "banks-ve": `${bankWord} 🇻🇪`,
+  "banks-ec": `${bankWord} 🇪🇨`,
+};
+const paypalPath = faPaypal.icon[4] as string;
+---
+
+<div class="payment-methods" aria-label={heading}>
+  <span class="payment-methods__heading">{heading}</span>
+  <div class="payment-methods__list">
+    {methods.map((method) => (
+      <span class={`payment-method payment-method--${method}`}>
+        {method === "binance" ? (
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 9.4 4.6 12 7.2l2.6-2.6L12 2ZM4.6 9.4 2 12l2.6 2.6L7.2 12 4.6 9.4Zm14.8 0L16.8 12l2.6 2.6L22 12l-2.6-2.6ZM12 16.8l-2.6 2.6L12 22l2.6-2.6L12 16.8ZM12 8.2 8.2 12l3.8 3.8 3.8-3.8L12 8.2Z" fill="currentColor" /></svg>
+        ) : method === "paypal" ? (
+          <svg viewBox={`0 0 ${faPaypal.icon[0]} ${faPaypal.icon[1]}`} aria-hidden="true"><path d={paypalPath} fill="currentColor" /></svg>
+        ) : method.startsWith("banks-") ? (
+          <Landmark size={15} aria-hidden="true" />
+        ) : (
+          <span class="payment-method__mark" aria-hidden="true">{method === "bcp" ? "B" : "Y"}</span>
+        )}
+        <span>{labels[method]}</span>
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .payment-methods { width: 100%; margin-top: .75rem; }
+  .payment-methods__heading { display: block; margin-bottom: .4rem; color: #cbbcae; font-size: .7rem; font-weight: 650; }
+  .payment-methods__list { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .payment-method { display: inline-flex; align-items: center; gap: .4rem; min-height: 1.75rem; border: 1px solid rgb(255 154 79 / 24%); border-radius: .45rem; background: rgb(255 255 255 / 4%); padding: .25rem .5rem; color: #f2e9de; font-size: .68rem; font-weight: 650; line-height: 1.1; white-space: nowrap; }
+  .payment-method svg { width: .95rem; height: .95rem; flex: none; }
+  .payment-method--binance svg { color: #f3ba2f; }
+  .payment-method--paypal svg { color: #68a9e0; }
+  .payment-method--bcp .payment-method__mark { color: #71a9ec; font-weight: 900; }
+  .payment-method--yape .payment-method__mark { color: #ce8ae9; font-weight: 900; }
+  .payment-method--banks-pe svg, .payment-method--banks-ar svg, .payment-method--banks-mx svg, .payment-method--banks-co svg, .payment-method--banks-ve svg, .payment-method--banks-ec svg { color: #d9b785; }
+</style>

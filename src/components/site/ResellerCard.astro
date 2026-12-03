@@ -2,6 +2,7 @@
 import { Globe, ShieldCheck } from "lucide-react";
 import type { Reseller } from "@/lib/site-data";
 import { WhatsAppIcon, TelegramIcon } from "@/components/icons/BrandIcons";
+import PaymentMethods from "@/components/site/PaymentMethods.astro";
 import { getLocaleCopy, type Locale } from "@/lib/i18n";
 
 interface Props {
@@ -46,7 +47,7 @@ const actionLabel = (link: Reseller["links"][number]) => {
       <div class="fox-owner-card__regions" aria-label={reseller.region}>
         {regions.map((name) => <span class="reseller-region"><span class="reseller-region__flag" aria-hidden="true">{flags[name] ?? "📍"}</span>{name}</span>)}
       </div>
-      <div class="fox-owner-card__payments"><span>{copy.resellers.ownerPayments}</span></div>
+      <PaymentMethods methods={reseller.paymentMethods} locale={locale} heading={copy.resellers.paymentsLabel} />
       <a class="fox-owner-card__phone" href="https://wa.me/12087573915" target="_blank" rel="noopener noreferrer">
         <WhatsAppIcon className="size-4" />
         <span>{copy.resellers.ownerContact}</span>
@@ -79,7 +80,7 @@ const actionLabel = (link: Reseller["links"][number]) => {
         {regions.map((name) => <span class="reseller-region"><span class="reseller-region__flag" aria-hidden="true">{flags[name] ?? "📍"}</span>{name}</span>)}
       </div>
       {reseller.phone && <p class="reseller-card__phone">WhatsApp: <span class="text-foreground font-semibold">{reseller.phone}</span></p>}
-      <p class="reseller-card__details" title={reseller.details}>{reseller.details}</p>
+      <PaymentMethods methods={reseller.paymentMethods} locale={locale} heading={copy.resellers.paymentsLabel} />
       <div class="reseller-card__contact">
         <span>{copy.footer.contact}</span>
         <div class="reseller-card__links">
@@ -116,7 +117,6 @@ const actionLabel = (link: Reseller["links"][number]) => {
   .fox-owner-card__regions .reseller-region { border-color: rgb(255 154 79 / 30%); background: rgb(255 154 79 / 8%); color: #f5d9bd; }
   .reseller-region { display: inline-flex; align-items: center; gap: .42rem; min-height: 1.85rem; border: 1px solid #3b4045; border-radius: 999px; background: #202429; padding: .2rem .65rem; color: #d4d9dd; font-size: .75rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
   .reseller-region__flag { font-size: 1.05rem; line-height: 1; }
-  .fox-owner-card__payments { margin-top: .7rem; border: 1px solid rgb(255 154 79 / 22%); border-radius: .5rem; background: rgb(255 154 79 / 6%); padding: .4rem .65rem; color: #f1d1b0; font-size: .8rem; font-weight: 600; }
   .fox-owner-card__phone { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .75rem; color: #f7d8bd; font-size: .75rem; text-decoration: none; }
   .fox-owner-card__phone svg { color: #39d98a; }
   .fox-owner-card__phone strong { color: #fff; font-size: .95rem; }

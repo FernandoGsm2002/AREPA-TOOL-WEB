@@ -97,10 +97,7 @@
 .public-interior .tutorial-card:hover .tutorial-image { filter: brightness(.85); }
 .public-interior .tutorial-card:hover .tutorial-play { background: #ffd17b; }
 .public-interior .tutorial-card:hover .tutorial-title { color: var(--interior-gold); }
-.public-interior .resellers-official { width: min(100%, 24rem); margin: 2rem 0 0; }
-.public-interior .resellers-subheading { margin: 0 0 1.5rem; font-size: 1.4rem; font-weight: 500; line-height: 1.3; }
-.public-interior .resellers-divider { height: 1px; margin-block: 2.75rem; background: var(--interior-line); }
-.public-interior .reseller-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.public-interior .reseller-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
 .public-interior .resellers-layout .reseller-grid .reseller-card { min-width: 0; transform: none; }
 
 /* One catalog visual vocabulary serves ES, EN and PT-BR without touching filters. */
@@ -242,7 +239,6 @@
   .public-interior :is(.android-filter, .transsion-filter) { width: 100%; }
   .public-interior :is(.android-filter, .transsion-filter) button { flex: 1 0 auto; }
   .public-interior .transsion-rom-notice > div span { flex-basis: 100%; margin: .25rem 0 0; }
-  .public-interior .resellers-divider { margin-block: 3rem; }
 }
 @media (max-width: 539px) {
   .public-interior :is(.tutorial-grid, .reseller-grid) { grid-template-columns: minmax(0, 1fr); }

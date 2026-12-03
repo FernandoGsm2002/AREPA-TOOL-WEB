@@ -373,19 +373,21 @@ export interface Reseller {
   name: string;
   logo: string;
   region: string;
-  details: string;
+  paymentMethods: ResellerPaymentMethod[];
   role: "distributor" | "reseller";
   owner?: boolean;
   phone?: string;
   links: { icon: "whatsapp" | "telegram" | "globe"; href: string; label?: string }[];
 }
 
+export type ResellerPaymentMethod = "binance" | "paypal" | "bcp" | "yape" | "banks-pe" | "banks-ar" | "banks-mx" | "banks-co" | "banks-ve" | "banks-ec";
+
 export const resellers: Reseller[] = [
   {
     name: "FOXUNLOCKERS",
     logo: "/pngs/foxunlockers.png",
     region: "Perú · Worldwide",
-    details: "Perú: Yape · Worldwide: Binance",
+    paymentMethods: ["binance", "paypal", "yape"],
     role: "distributor",
     owner: true,
     phone: "+1 (208) 757-3915",
@@ -397,8 +399,8 @@ export const resellers: Reseller[] = [
   {
     name: "Leope-Gsm",
     logo: "/pngs/leopepe.png",
-    region: "Worldwide",
-    details: "Payments: USDT - BINANCE - PEN",
+    region: "Perú · Worldwide",
+    paymentMethods: ["binance", "paypal", "bcp", "yape"],
     role: "reseller",
     links: [
       { icon: "whatsapp", href: "https://chat.whatsapp.com/ItqFr6uwlrOEvkXZQLiYaj" },
@@ -409,7 +411,7 @@ export const resellers: Reseller[] = [
     name: "PK Unlocker",
     logo: "/pngs/pk-unlocker.jpg",
     region: "Worldwide",
-    details: "pkgsmhub.com · @pkgsm0 · @pkunlocker",
+    paymentMethods: ["binance", "paypal"],
     role: "reseller",
     phone: "+92 301 0096186",
     links: [
@@ -423,7 +425,7 @@ export const resellers: Reseller[] = [
     name: "KattGSM",
     logo: "/pngs/kattgsm.jpg",
     region: "Perú · Argentina · Worldwide",
-    details: "kattgsm.com · Canal oficial @kattgsm",
+    paymentMethods: ["binance", "paypal", "banks-pe", "banks-ar"],
     role: "reseller",
     phone: "+51 918 396 933",
     links: [
@@ -436,7 +438,7 @@ export const resellers: Reseller[] = [
     name: "FullUnlock MX",
     logo: "/pngs/fullunlock-mx.webp",
     region: "México · Worldwide",
-    details: "fullunlock-mx.com · @full_unlockers",
+    paymentMethods: ["binance", "paypal", "banks-mx"],
     role: "reseller",
     phone: "+52 55 2963 4091",
     links: [
@@ -450,7 +452,7 @@ export const resellers: Reseller[] = [
     name: "PowerUnlock",
     logo: "/pngs/powerunlock.jpg",
     region: "Colombia · México · Worldwide",
-    details: "USDT - BINANCE - COP - MXN",
+    paymentMethods: ["binance", "paypal", "banks-co", "banks-mx"],
     role: "reseller",
     phone: "+57 304 330 0316",
     links: [
@@ -463,7 +465,7 @@ export const resellers: Reseller[] = [
     name: "SmartBeUnlock",
     logo: "/pngs/smartbeunlock.png",
     region: "Venezuela · Worldwide",
-    details: "Payments: USDT - BINANCE",
+    paymentMethods: ["binance", "paypal", "banks-ve"],
     role: "reseller",
     links: [
       { icon: "globe", href: "https://smartbeunlock.com" },
@@ -474,7 +476,7 @@ export const resellers: Reseller[] = [
     name: "Elmexicanounlock.com",
     logo: "/pngs/elmexicanounlock.jpeg",
     region: "México · Worldwide",
-    details: "WhatsApp: +52 55 7989 8071",
+    paymentMethods: ["binance", "paypal", "banks-mx"],
     role: "reseller",
     links: [
       { icon: "whatsapp", href: "https://wa.me/525579898071" },
@@ -485,7 +487,7 @@ export const resellers: Reseller[] = [
     name: "MHUnlock.com",
     logo: "/pngs/mhunlock.jpeg",
     region: "Worldwide",
-    details: "Worldwide Reseller",
+    paymentMethods: ["binance", "paypal"],
     role: "reseller",
     links: [
       { icon: "globe", href: "https://mhunlock.com/" },
@@ -497,7 +499,7 @@ export const resellers: Reseller[] = [
     name: "HR Unlocker",
     logo: "/pngs/hrunlocker.jpeg",
     region: "Ecuador · Worldwide",
-    details: "WhatsApp: +593 97 941 6069",
+    paymentMethods: ["binance", "paypal", "banks-ec"],
     role: "reseller",
     links: [
       { icon: "globe", href: "https://hrunlock.com/" },

@@ -6,30 +6,19 @@ import { getLocaleCopy, localeFromPath, type Locale } from "@/lib/i18n";
 interface Props { locale?: Locale; }
 const locale = Astro.props.locale ?? localeFromPath(Astro.url.pathname);
 const copy = getLocaleCopy(locale);
-
-const distributor = resellers.filter((reseller) => reseller.role === "distributor");
-const resellerList = resellers.filter((reseller) => reseller.role === "reseller");
+const ownerWhatsApp = resellers.find((reseller) => reseller.owner)?.links.find((link) => link.icon === "whatsapp")?.href;
 ---
 
 <section id="resellers" class="section-plain">
   <div class="site-container resellers-layout">
   <div class="section-heading">
     <h2>{copy.resellers.title}</h2>
+    {ownerWhatsApp && <p class="reseller-join">{copy.resellers.joinQuestion} <a href={ownerWhatsApp} target="_blank" rel="noopener noreferrer">{copy.resellers.joinAction}</a></p>}
   </div>
 
-  <div class="resellers-official">
-    <h3 class="resellers-subheading">{copy.resellers.official}</h3>
-    {
-      distributor.map((reseller) => <ResellerCard reseller={reseller} verifiedLabel={copy.resellers.officialLabel} locale={locale} />)
-    }
-  </div>
-
-  <div class="resellers-divider"></div>
-
-  <h3 class="resellers-subheading">{copy.resellers.resellers}</h3>
   <div class="reseller-grid">
     {
-      resellerList.map((reseller) => <ResellerCard reseller={reseller} verifiedLabel={copy.resellers.resellerLabel} locale={locale} />)
+      resellers.map((reseller) => <ResellerCard reseller={reseller} verifiedLabel={reseller.owner ? copy.resellers.officialLabel : copy.resellers.resellerLabel} locale={locale} />)
     }
   </div>
   </div>
