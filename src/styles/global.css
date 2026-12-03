@@ -181,6 +181,23 @@
 .reseller-grid { display: grid; gap: 1rem; }
 .reseller-grid article { border-radius: 0; background: #111821; }
 .reseller-grid article:hover { transform: translateY(-.2rem); }
+.reseller-grid .reseller-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid rgb(255 123 37 / 38%); border-radius: .9rem; background: radial-gradient(ellipse at 88% 8%, rgb(255 95 26 / 19%), transparent 42%), linear-gradient(135deg, #17100d, #0c1015 60%, #1c0d08); box-shadow: 0 12px 32px rgb(239 79 22 / 9%); }
+.reseller-card__art { position: relative; height: 8rem; overflow: hidden; background: radial-gradient(circle at center, rgb(255 154 79 / 13%), transparent 64%), #080808; }
+.reseller-card__art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.reseller-card__content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1rem 1.15rem; }
+.reseller-card__badge { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid rgb(255 151 70 / 30%); border-radius: 999px; background: rgb(255 111 35 / 8%); padding: .35rem .65rem; color: #ffbd78; font-size: .66rem; font-weight: 700; letter-spacing: .04em; }
+.reseller-card__name { margin-top: .7rem; color: #fff8f0; font-family: var(--font-sans); font-size: 1.35rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.15; overflow-wrap: anywhere; }
+.reseller-card__regions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.reseller-card__phone { margin-top: .7rem; color: #f7d8bd; font-size: .76rem; line-height: 1.4; overflow-wrap: anywhere; }
+.reseller-card__details { margin-top: .55rem; color: #cbbcae; font-size: .78rem; line-height: 1.4; overflow-wrap: anywhere; }
+.reseller-card__contact { width: 100%; margin-top: auto; padding-top: .8rem; }
+.reseller-card__contact > span { display: block; margin-bottom: .4rem; color: #cbbcae; font-size: .7rem; font-weight: 650; }
+.reseller-card__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+.reseller-card__link { display: flex; min-width: 0; min-height: 2.25rem; align-items: center; gap: .35rem; border: 1px solid rgb(255 154 79 / 35%); border-radius: .6rem; background: rgb(255 255 255 / 4%); padding: .4rem .55rem; color: #fff2e5; font-size: .72rem; font-weight: 650; text-decoration: none; transition: background .18s, border-color .18s; }
+.reseller-card__link svg { flex-shrink: 0; color: #ffb268; }
+.reseller-card__link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reseller-card__link:hover { border-color: #ff9a4f; background: rgb(255 116 42 / 16%); }
+.reseller-card__link:focus-visible { outline: 2px solid #ffb268; outline-offset: 3px; }
 .site-footer { border-top: 1px solid rgb(255 255 255 / 8%); background: #090e14; }
 @media (min-width: 1024px) {
   .site-container { width: min(100% - 3rem, 76rem); }

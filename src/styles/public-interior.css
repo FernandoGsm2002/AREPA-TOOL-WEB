@@ -97,28 +97,11 @@
 .public-interior .tutorial-card:hover .tutorial-image { filter: brightness(.85); }
 .public-interior .tutorial-card:hover .tutorial-play { background: #ffd17b; }
 .public-interior .tutorial-card:hover .tutorial-title { color: var(--interior-gold); }
-.public-interior .resellers-official { width: 100%; max-width: 49rem; margin: 2.25rem 0 0; }
+.public-interior .resellers-official { width: min(100%, 24rem); margin: 2rem 0 0; }
 .public-interior .resellers-subheading { margin: 0 0 1.5rem; font-size: 1.4rem; font-weight: 500; line-height: 1.3; }
 .public-interior .resellers-divider { height: 1px; margin-block: 2.75rem; background: var(--interior-line); }
-.public-interior .reseller-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-.public-interior .resellers-layout .reseller-grid .reseller-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; padding: 1.7rem; border: 1px solid #35393d; border-radius: 18px; background: radial-gradient(circle at 95% 0%, rgb(246 185 76 / 8%), transparent 42%), linear-gradient(145deg, #1a1d20, #121416 72%); box-shadow: 0 10px 32px rgb(0 0 0 / 12%); transform: none; transition: border-color .2s ease, box-shadow .2s ease; }
-.public-interior .resellers-layout .reseller-grid .reseller-card::before { position: absolute; top: 0; right: 1.6rem; left: 1.6rem; height: 2px; background: linear-gradient(90deg, #f6b94c, #f18742 42%, transparent 85%); content: ""; }
-.public-interior .resellers-layout .reseller-grid .reseller-card:is(:hover, :focus-within) { border-color: #8d7041; box-shadow: 0 16px 38px rgb(0 0 0 / 22%); transform: none; }
-.public-interior .reseller-card__badge { display: inline-flex; align-items: center; align-self: flex-start; gap: .4rem; margin-bottom: 1.35rem; border: 1px solid #5b4828; border-radius: 999px; background: #2c2418; padding: .34rem .65rem; color: #f3cc83; font-size: .72rem; font-weight: 650; line-height: 1.2; }
-.public-interior .reseller-card__identity { display: flex; gap: 1.1rem; align-items: center; min-width: 0; }
-.public-interior .reseller-card__identity > div:last-child { min-width: 0; }
-.public-interior .reseller-card__logo { display: grid; flex: 0 0 5.5rem; width: 5.5rem; height: 5.5rem; place-items: center; overflow: hidden; border: 1px solid #41464a; border-radius: 13px; background: #23272b; box-shadow: 0 6px 20px rgb(0 0 0 / 22%); }
-.public-interior .reseller-card__name { margin: 0; color: var(--interior-text); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.2; overflow-wrap: anywhere; }
-.public-interior .reseller-card__regions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
-.public-interior .reseller-card__phone { margin-top: 1.35rem; color: var(--interior-muted); font-size: .87rem; line-height: 1.5; overflow-wrap: anywhere; }
-.public-interior .reseller-card__details { margin-block: 1.1rem 1.4rem; color: #cbd0d4; font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; }
-.public-interior .reseller-card__contact { display: grid; gap: .75rem; margin-top: auto; padding-top: 1.15rem; border-top: 1px solid #34383b; }
-.public-interior .reseller-card__contact > span { color: #adb5b9; font-size: .76rem; font-weight: 600; }
-.public-interior .reseller-card__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-.public-interior .reseller-card__link { display: flex; min-width: 0; min-height: 2.75rem; align-items: center; justify-content: flex-start; gap: .55rem; border: 1px solid #41464a; border-radius: 10px; background: #252a2e; padding: .55rem .75rem; color: #f3f5f4; font-size: .78rem; font-weight: 620; text-decoration: none; transition: background-color .2s, border-color .2s, color .2s; }
-.public-interior .reseller-card__link svg { flex-shrink: 0; color: #f6b94c; }
-.public-interior .reseller-card__link span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.public-interior .reseller-card__link:hover { border-color: var(--interior-gold); background: #3a3020; color: #fff; }
+.public-interior .reseller-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.public-interior .resellers-layout .reseller-grid .reseller-card { min-width: 0; transform: none; }
 
 /* One catalog visual vocabulary serves ES, EN and PT-BR without touching filters. */
 .public-interior.models-page { min-height: calc(100vh - 6rem); }

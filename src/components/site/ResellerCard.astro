@@ -67,34 +67,32 @@ const actionLabel = (link: Reseller["links"][number]) => {
   </article>
 ) : (
   <article class="reseller-card">
-    <span class="reseller-card__badge" title={verifiedLabel}>
-      <ShieldCheck class="size-3.5" />{verifiedLabel}
-    </span>
-    <div class="reseller-card__identity">
-      <div class="reseller-card__logo">
-        <img src={reseller.logo} alt={reseller.name} class="size-full rounded-xl object-cover" loading="lazy" />
-      </div>
-      <div>
-        <h4 class="reseller-card__name">{reseller.name}</h4>
-      </div>
+    <div class="reseller-card__art">
+      <img src={reseller.logo} alt={reseller.name} loading="lazy" />
     </div>
-    <div class="reseller-card__regions" aria-label={reseller.region}>
-      {regions.map((name) => <span class="reseller-region"><span class="reseller-region__flag" aria-hidden="true">{flags[name] ?? "📍"}</span>{name}</span>)}
-    </div>
-    {reseller.phone && <p class="reseller-card__phone">WhatsApp: <span class="text-foreground font-semibold">{reseller.phone}</span></p>}
-    <p class="reseller-card__details" title={reseller.details}>{reseller.details}</p>
-    <div class="reseller-card__contact">
-      <span>{copy.footer.contact}</span>
-      <div class="reseller-card__links">
-        {reseller.links.map((link) => {
-          const LinkIcon = iconFor[link.icon];
-          return (
-            <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label || labelFor[link.icon]} de ${reseller.name}`} title={`${link.label || labelFor[link.icon]} de ${reseller.name}`} class="reseller-card__link">
-              <LinkIcon width={16} height={16} class="size-4" />
-              <span>{actionLabel(link)}</span>
-            </a>
-          );
-        })}
+    <div class="reseller-card__content">
+      <span class="reseller-card__badge" title={verifiedLabel}>
+        <ShieldCheck class="size-3.5" />{verifiedLabel}
+      </span>
+      <h4 class="reseller-card__name">{reseller.name}</h4>
+      <div class="reseller-card__regions" aria-label={reseller.region}>
+        {regions.map((name) => <span class="reseller-region"><span class="reseller-region__flag" aria-hidden="true">{flags[name] ?? "📍"}</span>{name}</span>)}
+      </div>
+      {reseller.phone && <p class="reseller-card__phone">WhatsApp: <span class="text-foreground font-semibold">{reseller.phone}</span></p>}
+      <p class="reseller-card__details" title={reseller.details}>{reseller.details}</p>
+      <div class="reseller-card__contact">
+        <span>{copy.footer.contact}</span>
+        <div class="reseller-card__links">
+          {reseller.links.map((link) => {
+            const LinkIcon = iconFor[link.icon];
+            return (
+              <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label || labelFor[link.icon]} de ${reseller.name}`} title={`${link.label || labelFor[link.icon]} de ${reseller.name}`} class="reseller-card__link">
+                <LinkIcon width={16} height={16} class="size-4" />
+                <span>{actionLabel(link)}</span>
+              </a>
+            );
+          })}
+        </div>
       </div>
     </div>
   </article>
@@ -109,11 +107,11 @@ const actionLabel = (link: Reseller["links"][number]) => {
     background: radial-gradient(ellipse at 88% 8%, rgb(255 95 26 / 19%), transparent 42%), linear-gradient(135deg, #17100d, #0c1015 60%, #1c0d08);
     box-shadow: 0 12px 32px rgb(239 79 22 / 9%);
   }
-  .fox-owner-card__art { min-height: 9rem; overflow: hidden; background: #080808; }
-  .fox-owner-card__art img { display: block; width: 100%; height: 100%; min-height: 9rem; max-height: 11rem; object-fit: cover; object-position: center 52%; }
-  .fox-owner-card__content { display: flex; flex-direction: column; align-items: flex-start; padding: 1.2rem 1.5rem; }
+  .fox-owner-card__art { position: relative; height: 8rem; overflow: hidden; background: #080808; }
+  .fox-owner-card__art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+  .fox-owner-card__content { display: flex; flex-direction: column; align-items: flex-start; padding: 1rem 1.15rem; }
   .fox-owner-card__badge { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid rgb(255 151 70 / 30%); border-radius: 999px; background: rgb(255 111 35 / 8%); padding: .35rem .65rem; color: #ffbd78; font-size: .66rem; font-weight: 700; letter-spacing: .04em; }
-  .fox-owner-card h4 { margin-top: .7rem; color: #fff8f0; font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+  .fox-owner-card h4 { margin-top: .7rem; color: #fff8f0; font-family: var(--font-sans); font-size: 1.55rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
   .fox-owner-card__regions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
   .fox-owner-card__regions .reseller-region { border-color: rgb(255 154 79 / 30%); background: rgb(255 154 79 / 8%); color: #f5d9bd; }
   .reseller-region { display: inline-flex; align-items: center; gap: .42rem; min-height: 1.85rem; border: 1px solid #3b4045; border-radius: 999px; background: #202429; padding: .2rem .65rem; color: #d4d9dd; font-size: .75rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
@@ -127,6 +125,5 @@ const actionLabel = (link: Reseller["links"][number]) => {
   .fox-owner-card__links a { display: inline-flex; min-height: 2.4rem; align-items: center; gap: .45rem; border: 1px solid rgb(255 154 79 / 35%); border-radius: .6rem; background: rgb(255 255 255 / 4%); padding: .5rem .75rem; color: #fff2e5; font-size: .75rem; font-weight: 650; text-decoration: none; transition: background .18s, border-color .18s, transform .18s; }
   .fox-owner-card__links a:hover { transform: translateY(-1px); border-color: #ff9a4f; background: rgb(255 116 42 / 16%); }
   .fox-owner-card__links a:focus-visible, .fox-owner-card__phone:focus-visible { outline: 2px solid #ffb268; outline-offset: 3px; }
-  @media (min-width: 760px) { .fox-owner-card { grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr); } .fox-owner-card__art img { max-height: none; } }
   @media (prefers-reduced-motion: reduce) { .fox-owner-card__links a { transition: none; } }
 </style>
