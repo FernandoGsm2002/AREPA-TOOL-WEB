@@ -433,6 +433,20 @@ export const resellers: Reseller[] = [
     ],
   },
   {
+    name: "FullUnlock MX",
+    logo: "/pngs/fullunlock-mx.webp",
+    region: "México",
+    details: "fullunlock-mx.com · @full_unlockers",
+    role: "reseller",
+    phone: "+52 55 2963 4091",
+    links: [
+      { icon: "globe", href: "https://fullunlock-mx.com/", label: "Sitio web FullUnlock MX" },
+      { icon: "whatsapp", href: "https://wa.me/message/IIMZWR62DCLHI1", label: "WhatsApp soporte" },
+      { icon: "telegram", href: "https://t.me/full_unlockers", label: "Telegram soporte y canal" },
+      { icon: "whatsapp", href: "https://whatsapp.com/channel/0029Vb6aJYE3gvWhl5s5iF0a", label: "Canal de WhatsApp" },
+    ],
+  },
+  {
     name: "PowerUnlock",
     logo: "/pngs/powerunlock.jpg",
     region: "Colombia · México",
