@@ -420,6 +420,19 @@ export const resellers: Reseller[] = [
     ],
   },
   {
+    name: "KattGSM",
+    logo: "/pngs/kattgsm.jpg",
+    region: "Perú · Argentina · Worldwide",
+    details: "kattgsm.com · Canal oficial @kattgsm",
+    role: "reseller",
+    phone: "+51 918 396 933",
+    links: [
+      { icon: "globe", href: "https://kattgsm.com/" },
+      { icon: "whatsapp", href: "https://wa.me/51918396933" },
+      { icon: "telegram", href: "https://t.me/kattgsm" },
+    ],
+  },
+  {
     name: "PowerUnlock",
     logo: "/pngs/powerunlock.jpg",
     region: "Colombia · México",
