@@ -97,25 +97,25 @@
 .public-interior .tutorial-card:hover .tutorial-image { filter: brightness(.85); }
 .public-interior .tutorial-card:hover .tutorial-play { background: #ffd17b; }
 .public-interior .tutorial-card:hover .tutorial-title { color: var(--interior-gold); }
-.public-interior .resellers-official { width: 100%; max-width: 68rem; margin: 3rem 0 0; }
+.public-interior .resellers-official { width: 100%; max-width: 49rem; margin: 2.25rem 0 0; }
 .public-interior .resellers-subheading { margin: 0 0 1.5rem; font-size: 1.4rem; font-weight: 500; line-height: 1.3; }
-.public-interior .resellers-divider { height: 1px; margin-block: 4rem; background: var(--interior-line); }
-.public-interior .reseller-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
-.public-interior .resellers-layout .reseller-grid .reseller-card { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; border: 1px solid var(--interior-line); border-radius: 14px; background: var(--interior-surface); transform: none; transition: border-color .2s ease; }
+.public-interior .resellers-divider { height: 1px; margin-block: 2.75rem; background: var(--interior-line); }
+.public-interior .reseller-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.public-interior .resellers-layout .reseller-grid .reseller-card { display: flex; flex-direction: column; min-width: 0; padding: 2rem; border: 1px solid var(--interior-line); border-radius: 16px; background: var(--interior-surface); transform: none; transition: border-color .2s ease; }
 .public-interior .resellers-layout .reseller-grid .reseller-card:hover { border-color: #545047; transform: none; }
-.public-interior .reseller-card__badge { display: inline-flex; align-items: center; align-self: flex-start; gap: .4rem; padding-bottom: 1.25rem; color: #e6c48a; font-size: .72rem; font-weight: 500; line-height: 1.4; }
-.public-interior .reseller-card__identity { display: flex; gap: 1rem; align-items: center; min-width: 0; }
+.public-interior .reseller-card__badge { display: inline-flex; align-items: center; align-self: flex-start; gap: .4rem; padding-bottom: 1.5rem; color: #e6c48a; font-size: .78rem; font-weight: 500; line-height: 1.4; }
+.public-interior .reseller-card__identity { display: flex; gap: 1.25rem; align-items: center; min-width: 0; }
 .public-interior .reseller-card__identity > div:last-child { min-width: 0; }
-.public-interior .reseller-card__logo { display: grid; flex: 0 0 3.75rem; width: 3.75rem; height: 3.75rem; place-items: center; overflow: hidden; background: var(--interior-raised); }
-.public-interior .reseller-card__name { margin: 0; color: var(--interior-text); font-size: 1.12rem; font-weight: 550; line-height: 1.3; overflow-wrap: anywhere; }
-.public-interior .reseller-card__region { display: flex; align-items: flex-start; gap: .4rem; margin-top: .5rem; color: var(--interior-muted); font-size: .78rem; line-height: 1.5; }
+.public-interior .reseller-card__logo { display: grid; flex: 0 0 5rem; width: 5rem; height: 5rem; place-items: center; overflow: hidden; background: var(--interior-raised); }
+.public-interior .reseller-card__name { margin: 0; color: var(--interior-text); font-size: 1.4rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.public-interior .reseller-card__region { display: flex; align-items: flex-start; gap: .4rem; margin-top: .5rem; color: var(--interior-muted); font-size: .88rem; line-height: 1.5; }
 .public-interior .reseller-card__region svg { margin-top: .15rem; }
-.public-interior .reseller-card__phone { margin-top: 1.25rem; color: var(--interior-muted); font-size: .8rem; line-height: 1.6; overflow-wrap: anywhere; }
-.public-interior .reseller-card__details { margin-block: 1.25rem 1.5rem; color: #d2d5d7; font-size: .87rem; line-height: 1.65; overflow-wrap: anywhere; }
+.public-interior .reseller-card__phone { margin-top: 1.5rem; color: var(--interior-muted); font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+.public-interior .reseller-card__details { margin-block: 1.5rem 1.75rem; color: #d2d5d7; font-size: .96rem; line-height: 1.65; overflow-wrap: anywhere; }
 .public-interior .reseller-card__contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--interior-line); }
 .public-interior .reseller-card__contact > span { color: var(--interior-muted); font-size: .75rem; }
 .public-interior .reseller-card__links { display: flex; flex-wrap: wrap; gap: .5rem; }
-.public-interior .reseller-card__link { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid #3a3e42; border-radius: 10px; background: var(--interior-raised); color: var(--interior-text); transition: background-color .2s, border-color .2s, color .2s; }
+.public-interior .reseller-card__link { display: grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid #3a3e42; border-radius: 10px; background: var(--interior-raised); color: var(--interior-text); transition: background-color .2s, border-color .2s, color .2s; }
 .public-interior .reseller-card__link:hover { border-color: var(--interior-gold); background: var(--interior-gold); color: #1b1509; }
 
 /* One catalog visual vocabulary serves ES, EN and PT-BR without touching filters. */
