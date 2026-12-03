@@ -13,9 +13,9 @@ type AnnouncementDraft = Omit<Announcement, "id" | "createdAt"> & { id?: string 
 type PortalAccount = {
   id: string; username: string; name: string; email: string | null; status: string;
   apiPaused: boolean; totpEnabled: boolean; lastLoginAt: string | null; sessionCount: number;
-  telegramChatId: string | null; enrollmentApproved: boolean;
+  telegramChatId: string | null; enrollmentApproved: boolean; manualEnrollmentPending: boolean;
 };
-type AccountAction = { account: PortalAccount; kind: "revoke" | "reset-otp" | "reset-password" | "api-pause" | "approve-access" };
+type AccountAction = { account: PortalAccount; kind: "revoke" | "reset-otp" | "reset-password" | "api-pause" | "approve-access" | "approve-manual" };
 type Receipt = {
   id: string; amount: number | string; balanceBefore: number | string; balanceAfter: number | string;
   createdAt: string; description: string;
@@ -88,6 +88,7 @@ export default function ResellerPortalAdmin({ reloadKey, onSessionExpired }: {
   const savingAnnouncementRef = useRef(false);
   const [search, setSearch] = useState("");
   const [action, setAction] = useState<AccountAction | null>(null);
+  const [manualCode, setManualCode] = useState<{ username: string; code: string } | null>(null);
   const [code, setCode] = useState("");
   const [actionError, setActionError] = useState("");
   const [actionBusy, setActionBusy] = useState(false);
@@ -169,18 +170,21 @@ export default function ResellerPortalAdmin({ reloadKey, onSessionExpired }: {
     actionBusyRef.current = true; setActionBusy(true); setActionError("");
     ++accountRequest.current;
     try {
-      await adminRequest(`reseller-portal/${action.kind}`, {
+      const result = await adminRequest(`reseller-portal/${action.kind}`, {
         resellerId: action.account.id,
         ...(action.kind !== "revoke" ? { code } : {}),
         ...(action.kind === "api-pause" ? { paused: !action.account.apiPaused } : {}),
       }, onSessionExpired);
+      if (action.kind === "approve-manual" && result.manualCode) setManualCode({ username: action.account.username, code: result.manualCode });
       setAccounts(current => current.map(account => account.id !== action.account.id ? account : {
         ...account,
         ...(action.kind === "api-pause" ? { apiPaused: !action.account.apiPaused } : { sessionCount: 0 }),
         ...(action.kind === "reset-otp" ? { totpEnabled: false } : {}),
         ...(action.kind === "approve-access" ? { enrollmentApproved: true } : {}),
+        ...(action.kind === "approve-manual" ? { manualEnrollmentPending: true } : {}),
       }));
-      setNotice(action.kind === "approve-access" ? `Acceso aprobado para ${action.account.username}, Telegram ID ${action.account.telegramChatId}. Se cerraron sus sesiones web y se cancelaron sus verificaciones pendientes.`
+      setNotice(action.kind === "approve-manual" ? `Código temporal emitido para ${action.account.username}. Entrégaselo después de comprobar su identidad por un canal independiente.`
+        : action.kind === "approve-access" ? `Acceso aprobado para ${action.account.username}, Telegram ID ${action.account.telegramChatId}. Se cerraron sus sesiones web y se cancelaron sus verificaciones pendientes.`
         : action.kind === "reset-otp" ? `2FA restablecido para ${action.account.username}. Debe configurarlo de nuevo al entrar al portal.`
         : action.kind === "reset-password" ? `Contraseña restablecida para ${action.account.username}. Podrá entrar con su API key y se cerraron sus sesiones web.`
         : action.kind === "revoke" ? `Sesiones web cerradas para ${action.account.username}.`
@@ -198,11 +202,14 @@ export default function ResellerPortalAdmin({ reloadKey, onSessionExpired }: {
   const filteredAccounts = accounts.filter(account => [account.name, account.username, account.email, account.id]
     .some(value => value?.toLocaleLowerCase("es").includes(query)));
   const actionLabel = action?.kind === "approve-access" ? "Aprobar acceso"
+    : action?.kind === "approve-manual" ? "Emitir código temporal"
     : action?.kind === "reset-otp" ? "Restablecer 2FA"
     : action?.kind === "reset-password" ? "Restablecer contraseña"
     : action?.kind === "revoke" ? "Cerrar sesiones web" : action?.account.apiPaused ? "Reanudar API" : "Pausar API";
   const actionDescription = !action ? "" : action.kind === "approve-access"
     ? "Verifica por un medio independiente que este ID de Telegram pertenezca al revendedor antes de aprobar su acceso al portal. Se cerrarán sus sesiones web y se cancelarán las verificaciones pendientes. Un cambio de Telegram requerirá una nueva aprobación."
+    : action.kind === "approve-manual"
+    ? `Comprueba la identidad de ${action.account.username} por un canal independiente. Se mostrará una sola vez un código de 10 dígitos válido durante 30 minutos para configurar su autenticador. La clave API y el 2FA seguirán siendo obligatorios.`
     : action.kind === "reset-otp"
     ? `Se eliminará la configuración 2FA de ${action.account.username} y se cerrarán todas sus sesiones web. Tendrá que configurar 2FA otra vez. Su API key y su saldo se conservan.`
     : action.kind === "reset-password" ? `Se eliminará la contraseña personalizada del portal de ${action.account.username}. Podrá volver a entrar usando su API key como contraseña, sin recuperación por correo. Se cerrarán todas sus sesiones web. Su configuración 2FA, su API key y su saldo se conservan.`
@@ -279,7 +286,7 @@ export default function ResellerPortalAdmin({ reloadKey, onSessionExpired }: {
             <td><span className={`rp-admin-badge ${account.status === "active" ? "rp-admin-success" : "rp-admin-warning"}`}>{account.status === "active" ? "Activa" : account.status === "suspended" ? "Suspendida" : account.status}</span></td>
             <td><span className={`rp-admin-badge ${account.apiPaused ? "rp-admin-warning" : "rp-admin-success"}`}>{account.apiPaused ? "Pausada" : "Sin pausa"}</span>
               {account.status !== "active" && <span className="rp-admin-detail">Acceso sujeto al estado de la cuenta</span>}</td>
-            <td><span className={`rp-admin-badge ${account.enrollmentApproved ? "rp-admin-success" : "rp-admin-warning"}`}>{account.enrollmentApproved ? "Acceso aprobado" : "Aprobación pendiente"}</span>
+            <td><span className={`rp-admin-badge ${account.enrollmentApproved || account.manualEnrollmentPending || account.totpEnabled ? "rp-admin-success" : "rp-admin-warning"}`}>{account.totpEnabled ? "Acceso configurado" : account.enrollmentApproved ? "Telegram aprobado" : account.manualEnrollmentPending ? "Código temporal vigente" : "Aprobación pendiente"}</span>
               <span className="rp-admin-detail">{account.totpEnabled ? "2FA configurado" : "2FA sin configurar"}</span>
               <span className="rp-admin-detail">Sesiones: {account.sessionCount}</span><span className="rp-admin-detail">Último acceso: {displayDate(account.lastLoginAt)}</span></td>
             <td><div className="rp-admin-row-actions">
@@ -287,8 +294,10 @@ export default function ResellerPortalAdmin({ reloadKey, onSessionExpired }: {
                 <Button size="sm" disabled={actionBusy || accountsLoading || Boolean(accountsError) || !account.telegramChatId?.trim()}
                   onClick={() => openAction(account, "approve-access")} aria-label={`Aprobar acceso de ${account.username}`}
                   aria-describedby={!account.telegramChatId?.trim() ? `rp-telegram-required-${account.id}` : undefined}>Aprobar acceso</Button>
-                {!account.telegramChatId?.trim() && <span id={`rp-telegram-required-${account.id}`} className="rp-admin-detail">El revendedor debe vincular Telegram primero.</span>}
+                {!account.telegramChatId?.trim() && account.username.toLowerCase() !== "kattgsm" && <span id={`rp-telegram-required-${account.id}`} className="rp-admin-detail">El revendedor debe vincular Telegram primero.</span>}
               </>}
+              {account.username.toLowerCase() === "kattgsm" && !account.telegramChatId?.trim() && !account.totpEnabled &&
+                <Button size="sm" disabled={actionBusy || accountsLoading || Boolean(accountsError)} onClick={() => openAction(account, "approve-manual")}>Acceso sin Telegram</Button>}
               <Button size="sm" variant="outline" disabled={actionBusy || accountsLoading || Boolean(accountsError)} onClick={() => openAction(account, "revoke")} aria-label={`Cerrar sesiones web de ${account.username}`}><LogOut aria-hidden="true" />Cerrar sesiones</Button>
               <Button size="sm" variant="outline" disabled={actionBusy || accountsLoading || Boolean(accountsError)} onClick={() => openAction(account, "reset-otp")} aria-label={`Restablecer 2FA de ${account.username}`}>Restablecer 2FA</Button>
               <Button size="sm" variant="outline" disabled={actionBusy || accountsLoading || Boolean(accountsError)} onClick={() => openAction(account, "reset-password")} aria-label={`Restablecer contraseña de ${account.username}`}>Restablecer contraseña</Button>
@@ -302,9 +311,9 @@ export default function ResellerPortalAdmin({ reloadKey, onSessionExpired }: {
 
     <PortalDialog open={Boolean(action)} onClose={closeAction} title={actionLabel} description={actionDescription} busy={actionBusy}>
       <form onSubmit={performAction} className="rp-admin-dialog-form">
-        {action?.kind === "approve-access" && <dl className="rp-admin-receipt">
+        {(action?.kind === "approve-access" || action?.kind === "approve-manual") && <dl className="rp-admin-receipt">
           <div><dt>Usuario</dt><dd>{action.account.username}</dd></div>
-          <div><dt>Telegram ID</dt><dd className="rp-admin-identifier">{action.account.telegramChatId?.trim() || "Sin vincular"}</dd></div>
+          {action.kind === "approve-access" && <div><dt>Telegram ID</dt><dd className="rp-admin-identifier">{action.account.telegramChatId?.trim() || "Sin vincular"}</dd></div>}
         </dl>}
         {action?.kind !== "revoke" && <label htmlFor="rp-admin-otp">Tu código 2FA de administrador
           <Input id="rp-admin-otp" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6}
@@ -319,6 +328,9 @@ export default function ResellerPortalAdmin({ reloadKey, onSessionExpired }: {
           </Button>
         </div>
       </form>
+    </PortalDialog>
+    <PortalDialog open={Boolean(manualCode)} onClose={() => setManualCode(null)} title="Código temporal emitido" description="Se muestra solo ahora. Verifica la identidad del revendedor antes de entregárselo; vence en 30 minutos." busy={false}>
+      {manualCode && <><p><strong>{manualCode.username}</strong></p><code className="rp-admin-identifier">{manualCode.code}</code><div className="rp-admin-actions"><Button onClick={() => void navigator.clipboard.writeText(manualCode.code)}>Copiar código</Button><Button variant="outline" onClick={() => setManualCode(null)}>Cerrar</Button></div></>}
     </PortalDialog>
   </div>;
 }

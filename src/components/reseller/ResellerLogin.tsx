@@ -17,7 +17,7 @@ export default function ResellerLogin() {
   const [language, setLanguage] = useState<ResellerLanguage>("es");
   const t = translator(language);
   const [step, setStep] = useState<
-    "login" | "totp" | "enrollment" | "setup" | "recovery"
+    "login" | "totp" | "enrollment" | "manual-enrollment" | "setup" | "recovery"
   >("login");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -79,7 +79,7 @@ export default function ResellerLogin() {
         setVisible(false);
         setChallenge(result.challenge);
         setStep(result.step);
-      } else if (step === "enrollment") {
+      } else if (step === "enrollment" || step === "manual-enrollment") {
         const result = await resellerApi("enroll/verify", {
           challenge,
           code: code.trim(),
@@ -116,6 +116,8 @@ export default function ResellerLogin() {
         ? t("totpTitle")
         : step === "enrollment"
           ? t("telegramTitle")
+          : step === "manual-enrollment"
+            ? t("manualEnrollmentTitle")
           : t("setupTitle");
   return (
     <ResellerContext.Provider value={{ language, t }}>
@@ -168,6 +170,8 @@ export default function ResellerLogin() {
                         ? "totpHelp"
                         : step === "enrollment"
                           ? "telegramHelp"
+                          : step === "manual-enrollment"
+                            ? "manualEnrollmentHelp"
                           : "setupHelp",
                   )}
                 </p>
@@ -238,11 +242,14 @@ export default function ResellerLogin() {
                           label={
                             step === "enrollment"
                               ? t("telegramCode")
+                              : step === "manual-enrollment"
+                                ? t("manualEnrollmentCode")
                               : undefined
                           }
                           value={code}
                           onChange={setCode}
                           recovery={step === "totp"}
+                          manual={step === "manual-enrollment"}
                         />
                       </>
                     )}

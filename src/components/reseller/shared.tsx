@@ -135,12 +135,14 @@ export function CodeField({
   value,
   onChange,
   recovery = false,
+  manual = false,
   label,
 }: {
   label?: string;
   value: string;
   onChange: (value: string) => void;
   recovery?: boolean;
+  manual?: boolean;
 }) {
   const { t } = useReseller();
   return (
@@ -148,9 +150,9 @@ export function CodeField({
       <input
         autoComplete="one-time-code"
         inputMode={recovery ? "text" : "numeric"}
-        pattern={recovery ? undefined : "[0-9]{6}"}
-        minLength={recovery ? undefined : 6}
-        maxLength={recovery ? 64 : 6}
+        pattern={recovery ? undefined : manual ? "[0-9]{10}" : "[0-9]{6}"}
+        minLength={recovery ? undefined : manual ? 10 : 6}
+        maxLength={recovery ? 64 : manual ? 10 : 6}
         required
         value={value}
         onChange={(e) => onChange(e.target.value)}

@@ -2,9 +2,9 @@ import type { ResellerLanguage } from "./reseller-api";
 // Every UI string has an explicit ES / EN / PT-BR translation. Server messages remain plain text.
 const copy = {
   enrollmentApprovalRequired: [
-    "Contacta a administración para que apruebe tu acceso con el Telegram vinculado a tu cuenta antes de configurar el autenticador.",
-    "Contact an administrator to approve access using the Telegram linked to your account before setting up your authenticator.",
-    "Fale com a administração para aprovar seu acesso com o Telegram vinculado à sua conta antes de configurar o autenticador.",
+    "Contacta a administración para aprobar tu primer acceso antes de configurar el autenticador.",
+    "Contact an administrator to approve your first access before setting up your authenticator.",
+    "Fale com a administração para aprovar seu primeiro acesso antes de configurar o autenticador.",
   ],
   loginRecoveryHelp: [
     "¿Olvidaste tu contraseña del panel o perdiste el autenticador? Contacta a administración. También puedes iniciar sesión con un código de recuperación.",
@@ -171,6 +171,9 @@ const copy = {
     "We sent a code to the Telegram already linked to your account.",
     "Enviamos um código ao Telegram já vinculado à sua conta.",
   ],
+  manualEnrollmentTitle: ["Código de acceso del administrador", "Administrator access code", "Código de acesso do administrador"],
+  manualEnrollmentHelp: ["Ingresa el código temporal de 10 dígitos que te entregó el administrador. Vence en 30 minutos; después configurarás tu autenticador.", "Enter the 10-digit temporary code provided by the administrator. It expires in 30 minutes; then you will set up your authenticator.", "Digite o código temporário de 10 dígitos fornecido pelo administrador. Ele expira em 30 minutos; depois configure seu autenticador."],
+  manualEnrollmentCode: ["Código temporal de 10 dígitos", "10-digit temporary code", "Código temporário de 10 dígitos"],
   setupTitle: [
     "Conecta tu autenticador",
     "Connect your authenticator",
