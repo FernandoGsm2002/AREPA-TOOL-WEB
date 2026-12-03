@@ -435,7 +435,7 @@ export const resellers: Reseller[] = [
   {
     name: "FullUnlock MX",
     logo: "/pngs/fullunlock-mx.webp",
-    region: "México",
+    region: "México · Worldwide",
     details: "fullunlock-mx.com · @full_unlockers",
     role: "reseller",
     phone: "+52 55 2963 4091",
@@ -449,7 +449,7 @@ export const resellers: Reseller[] = [
   {
     name: "PowerUnlock",
     logo: "/pngs/powerunlock.jpg",
-    region: "Colombia · México",
+    region: "Colombia · México · Worldwide",
     details: "USDT - BINANCE - COP - MXN",
     role: "reseller",
     phone: "+57 304 330 0316",
@@ -462,7 +462,7 @@ export const resellers: Reseller[] = [
   {
     name: "SmartBeUnlock",
     logo: "/pngs/smartbeunlock.png",
-    region: "Worldwide",
+    region: "Venezuela · Worldwide",
     details: "Payments: USDT - BINANCE",
     role: "reseller",
     links: [
@@ -473,7 +473,7 @@ export const resellers: Reseller[] = [
   {
     name: "Elmexicanounlock.com",
     logo: "/pngs/elmexicanounlock.jpeg",
-    region: "México",
+    region: "México · Worldwide",
     details: "WhatsApp: +52 55 7989 8071",
     role: "reseller",
     links: [
@@ -496,7 +496,7 @@ export const resellers: Reseller[] = [
   {
     name: "HR Unlocker",
     logo: "/pngs/hrunlocker.jpeg",
-    region: "Ecuador",
+    region: "Ecuador · Worldwide",
     details: "WhatsApp: +593 97 941 6069",
     role: "reseller",
     links: [

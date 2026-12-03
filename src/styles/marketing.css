@@ -215,8 +215,6 @@ body.site-body.marketing-site .site-footer-socials a:hover { color: white; backg
 body.site-body.marketing-site .site-wa-float { width: 2.9rem; height: 2.9rem; background: #172a20; border: 1px solid #3c7255; color: #c2eed3; box-shadow: none; }
 body.site-body.marketing-site .section-plain { background: var(--site-bg); }
 body.site-body.marketing-site .section-heading h2, body.site-body.marketing-site .page-heading h1 { font-family: var(--font-display); letter-spacing: -.035em; font-weight: 500; }
-body.site-body.marketing-site .reseller-grid article { background: #151719; border-radius: 14px; }
-body.site-body.marketing-site .reseller-card :is(a,div,p) { border-radius: 8px; }
 body.site-body.marketing-site .feature-panel { border-radius: 14px; overflow: hidden; background: #151719; }
 body.site-body.marketing-site .feature-panel > div:first-child { background: #1d2023; }
 body.site-body.marketing-site .feature-panel h3 { font-family: var(--font-display); }
