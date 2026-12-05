@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle2, Rocket, X } from "lucide-react";
+import { Rocket, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { modalCopy, type Locale } from "@/lib/i18n";
 
@@ -7,8 +7,6 @@ export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }
   const [open, setOpen] = useState(true);
   const copy = modalCopy[locale];
   const reopenLabel = locale === "es" ? "Novedades 3.0.8" : locale === "pt-br" ? "Novidades 3.0.8" : "What’s new in 3.0.8";
-  const changelogHref = locale === "es" ? "/updates" : locale === "pt-br" ? "/pt-br/updates" : "/en/updates";
-  const changelogLabel = locale === "es" ? "Ver lista completa de modelos" : locale === "pt-br" ? "Ver lista completa de modelos" : "View the complete model list";
 
   return (
     <>
@@ -31,26 +29,6 @@ export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }
             height={1536}
             className="block h-auto w-full"
           />
-          <div className="flex items-center justify-center gap-2 border-t border-white/15 bg-[#171819] px-6 py-4 text-center">
-            <Rocket className="size-5 shrink-0 text-amber-300" />
-            <p className="font-display text-sm font-bold tracking-tight text-white sm:text-base">
-              {copy.updateTitle}
-            </p>
-          </div>
-          <section className="border-t border-white/15 bg-[#101112] px-5 py-5 text-left sm:px-7">
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-amber-300" />
-              <div className="space-y-3 text-sm leading-6 text-slate-200">
-                <h2 className="font-display font-bold text-amber-200">{copy.updateHeading}</h2>
-                <p>{copy.updateIntro}</p>
-                <ul className="list-disc space-y-2 pl-5 text-slate-200 marker:text-amber-300">
-                  {copy.updateBullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                </ul>
-                <a className="inline-flex min-h-11 items-center font-semibold text-amber-200 underline underline-offset-4 hover:text-amber-100" href={changelogHref}>{changelogLabel}</a>
-                <p className="font-semibold text-amber-200">{copy.updateImportant}</p>
-              </div>
-            </div>
-          </section>
         </DialogContent>
       </Dialog>
       {!open && (
