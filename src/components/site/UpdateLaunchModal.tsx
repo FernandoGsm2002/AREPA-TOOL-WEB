@@ -6,7 +6,9 @@ import { modalCopy, type Locale } from "@/lib/i18n";
 export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }) {
   const [open, setOpen] = useState(true);
   const copy = modalCopy[locale];
-  const reopenLabel = locale === "es" ? "Novedades 3.1.0" : locale === "pt-br" ? "Novidades 3.1.0" : "What’s new in 3.1.0";
+  const reopenLabel = locale === "es" ? "Novedades 3.0.8" : locale === "pt-br" ? "Novidades 3.0.8" : "What’s new in 3.0.8";
+  const changelogHref = locale === "es" ? "/updates" : locale === "pt-br" ? "/pt-br/updates" : "/en/updates";
+  const changelogLabel = locale === "es" ? "Ver lista completa de modelos" : locale === "pt-br" ? "Ver lista completa de modelos" : "View the complete model list";
 
   return (
     <>
@@ -23,7 +25,7 @@ export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }
             </button>
           </DialogClose>
           <img
-            src="/pngs/arepatool-v3.1.0-update.png"
+            src="/pngs/arepatool-v3.0.8-update.png"
             alt={copy.updateTitle}
             width={1024}
             height={1536}
@@ -44,6 +46,7 @@ export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }
                 <ul className="list-disc space-y-2 pl-5 text-slate-200 marker:text-amber-300">
                   {copy.updateBullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
                 </ul>
+                <a className="inline-flex min-h-11 items-center font-semibold text-amber-200 underline underline-offset-4 hover:text-amber-100" href={changelogHref}>{changelogLabel}</a>
                 <p className="font-semibold text-amber-200">{copy.updateImportant}</p>
               </div>
             </div>

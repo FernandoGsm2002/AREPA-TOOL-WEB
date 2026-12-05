@@ -71,7 +71,7 @@ export default function Downloads() {
         <WindowsIcon className="dashboard-installer-icon" aria-hidden="true" />
         <div className="dashboard-installer-details">
           <div>
-            <p className="dashboard-section-title">ArepaToolV3 — v3.1.0</p>
+            <p className="dashboard-section-title">ArepaToolV3 — Instalador disponible</p>
             <p className="text-muted-foreground mt-1 text-sm">Windows · MDM Edition</p>
           </div>
           <span className="dashboard-installer-label inline-flex items-center gap-1.5 text-xs font-medium">

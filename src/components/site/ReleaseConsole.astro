@@ -1,13 +1,30 @@
 ---
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { changelog } from '@/lib/site-data';
-import { getLocaleCopy, localeFromPath, localizedPath, type Locale } from '@/lib/i18n';
+import { localeFromPath, localizedPath, type Locale } from '@/lib/i18n';
 import { marketingCopy } from '@/lib/marketing-copy';
 interface Props { locale?: Locale; }
 const locale = Astro.props.locale ?? localeFromPath(Astro.url.pathname);
 const copy = marketingCopy[locale];
 const nextRelease = changelog.findIndex((line, index) => index > 0 && line.type === 'h1');
 const releaseLines = nextRelease < 0 ? changelog : changelog.slice(0, nextRelease);
+const highlights = {
+  es: [
+    { title: 'HONOR', mode: 'Repair IMEI original · ADB', models: 'X5 · X5b · X5c · X5d · X6 · X6a · X6b · X6c · X6e · X7a · X7e y variantes Plus / s' },
+    { title: 'Infinix · TECNO · itel', mode: 'Remove Security Plugin · ADB', models: '14 dispositivos probados · Android 14, 15 y 16' },
+    { title: 'arpknxGuard', mode: 'Bypass KG Locked', models: 'Modelos Samsung Galaxy A, M, S y Tab probados' },
+  ],
+  en: [
+    { title: 'HONOR', mode: 'Original IMEI repair · ADB', models: 'X5 · X5b · X5c · X5d · X6 · X6a · X6b · X6c · X6e · X7a · X7e and Plus / s variants' },
+    { title: 'Infinix · TECNO · itel', mode: 'Remove Security Plugin · ADB', models: '14 tested devices · Android 14, 15 and 16' },
+    { title: 'arpknxGuard', mode: 'Bypass KG Locked', models: 'Tested Samsung Galaxy A, M, S and Tab models' },
+  ],
+  'pt-br': [
+    { title: 'HONOR', mode: 'Reparo do IMEI original · ADB', models: 'X5 · X5b · X5c · X5d · X6 · X6a · X6b · X6c · X6e · X7a · X7e e variantes Plus / s' },
+    { title: 'Infinix · TECNO · itel', mode: 'Remove Security Plugin · ADB', models: '14 aparelhos testados · Android 14, 15 e 16' },
+    { title: 'arpknxGuard', mode: 'Bypass KG Locked', models: 'Modelos Samsung Galaxy A, M, S e Tab testados' },
+  ],
+}[locale];
 ---
 <section class="release-showcase" aria-labelledby="release-title">
   <div class="site-container release-showcase__grid">
@@ -17,11 +34,8 @@ const releaseLines = nextRelease < 0 ? changelog : changelog.slice(0, nextReleas
       <a class="marketing-text-link" href={localizedPath(locale, '/updates')}>{copy.releaseAction}<ArrowRight size={17} /></a>
     </div>
     <div class="release-showcase__content">
-      <div class="release-showcase__version"><strong>ArepaTool v3.1.0</strong><time datetime="2026-11-16">16.11.2026</time></div>
-      <h3>Motorola MTK <span>Repair IMEI · ADB</span></h3>
-      <p>Moto G05 · G15 · G15 Power · E15 · G24 · G24 Power · G22</p>
-      <h3>Samsung MTK V6 <span>FRP · Download Mode</span></h3>
-      <p>{getLocaleCopy(locale).hero.description}</p>
+      <div class="release-showcase__version"><strong>ArepaTool v3.0.8</strong><time datetime="2026-12-05">05.12.2026</time></div>
+      {highlights.map((item) => <div><h3>{item.title}<span>{item.mode}</span></h3><p>{item.models}</p></div>)}
       <details class="release-notes"><summary>{copy.releaseDetails}<ChevronDown size={18} /></summary>
         <div>{releaseLines.map(line => line.type === 'blank' ? <br /> : line.type === 'h1' || line.type === 'h2' ? <h4>{line.text.replace(/^#\s*/, '')}</h4> : <p>{line.text}</p>)}</div>
       </details>
