@@ -173,6 +173,7 @@ body.site-body.marketing-site .xiaomi-announcement__action { font-size: .75rem; 
 .service-credits__price strong { font-size: 1.8rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .service-credits__price small, .service-credits__price > span { font-size: .75rem; color: var(--site-muted); }
 .service-credits .marketing-button { font-size: .8rem; }
+.license-section__price-note { margin-top: 1.25rem; color: var(--site-muted); font-size: .8rem; text-align: center; }
 .license-section__signup { display: flex; gap: .5rem; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; margin-top: 2rem; color: var(--site-muted); font-size: .85rem; }
 .license-section__signup a { display: inline-flex; gap: .3rem; align-items: center; color: var(--site-gold); }
 .release-showcase__grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 5rem; }

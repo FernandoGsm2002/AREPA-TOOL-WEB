@@ -31,6 +31,13 @@ const Heading = withoutLocale(Astro.url.pathname) === "/pricing" ? "h1" : "h2";
       <div class="service-credits__price"><strong>{credit.price} <small>USDT</small></strong><span>{credit.duration}</span></div>
       <a class="marketing-button marketing-button--secondary" href={localizedPath(locale, '/resellers')}>{copy.buyCredits}<ArrowRight size={16} /></a>
     </div>
+    <div class="service-credits">
+      <KeyRound size={30} aria-hidden="true" />
+      <div><h3>{copy.rentalTitle}</h3><p>{copy.rentalNote}</p></div>
+      <div class="service-credits__price"><strong>2.x <small>USDT</small></strong><span>{copy.rentalDuration}</span></div>
+      <a class="marketing-button marketing-button--secondary" href={localizedPath(locale, '/resellers')}>{copy.buyRental}<ArrowRight size={16} /></a>
+    </div>
+    <p class="license-section__price-note">{copy.priceVaries}</p>
     <p class="license-section__signup">{copy.newAccount} <a href="/register">{copy.createAccount}<ArrowRight size={14} /></a></p>
   </div>
 </section>
