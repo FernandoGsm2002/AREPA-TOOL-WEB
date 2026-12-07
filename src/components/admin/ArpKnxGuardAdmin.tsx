@@ -16,6 +16,8 @@ export default function ArpKnxGuardAdmin() {
   const [notice, setNotice] = useState("");
   const [copied, setCopied] = useState("");
   const [creditCost, setCreditCost] = useState("0");
+  const [premiumCreditCost, setPremiumCreditCost] = useState("0");
+  const [product, setProduct] = useState<"NORMAL" | "PREMIUM">("NORMAL");
   const [costBusy, setCostBusy] = useState(false);
   const [costNotice, setCostNotice] = useState("");
 
@@ -27,18 +29,29 @@ export default function ArpKnxGuardAdmin() {
         }
       })
       .catch(() => {});
+    webApiFetch("/api/arpknxguard-premium/admin/settings/get")
+      .then(result => {
+        if (result?.success && typeof result.creditCost === "number") {
+          setPremiumCreditCost(String(result.creditCost));
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  const apiBase = product === "PREMIUM" ? "/api/arpknxguard-premium" : "/api/arpknxguard";
+  const activeCreditCost = product === "PREMIUM" ? premiumCreditCost : creditCost;
+  const setActiveCreditCost = product === "PREMIUM" ? setPremiumCreditCost : setCreditCost;
 
   const saveCost = async () => {
     if (costBusy) return;
     setCostBusy(true);
     setCostNotice("");
     try {
-      const result = await webApiFetch("/api/arpknxguard/admin/settings/save", {
-        creditCost: Number(creditCost),
+      const result = await webApiFetch(`${apiBase}/admin/settings/save`, {
+        creditCost: Number(activeCreditCost),
       });
       if (!result?.success) throw new Error(result?.error || "No se pudo guardar el costo.");
-      setCreditCost(String(result.creditCost));
+      setActiveCreditCost(String(result.creditCost));
       setCostNotice("Costo actualizado.");
     } catch (error) {
       setCostNotice(error instanceof Error ? error.message : "No se pudo guardar el costo.");
@@ -53,7 +66,7 @@ export default function ArpKnxGuardAdmin() {
     setNotice("");
     setCopied("");
     try {
-      const result = await webApiFetch("/api/arpknxguard/admin/tickets");
+      const result = await webApiFetch(`${apiBase}/admin/tickets`);
       if (!result?.success) throw new Error(result?.error || "No se pudo generar el código.");
       setTicket(result as Ticket);
     } catch (error) {
@@ -75,11 +88,19 @@ export default function ArpKnxGuardAdmin() {
   };
 
   return <section className="max-w-2xl space-y-5">
+    <div className="border-border/70 bg-card flex gap-2 rounded-xl border p-2">
+      {(["NORMAL", "PREMIUM"] as const).map(value => <Button
+        key={value} type="button" variant={product === value ? "default" : "ghost"} className="flex-1"
+        onClick={() => { setProduct(value); setTicket(null); setNotice(""); }}>
+        {value === "NORMAL" ? "ARPKNXGUARD" : "ARPKNXGUARD PREMIUM"}
+      </Button>)}
+    </div>
+
     <div className="border-border/70 bg-card rounded-xl border p-6">
       <div className="flex items-center gap-3">
         <div className="bg-primary/10 text-primary flex size-11 items-center justify-center rounded-xl"><ShieldCheck className="size-5" /></div>
         <div><h2 className="font-display text-lg font-semibold">Código manual</h2>
-          <p className="text-muted-foreground mt-1 text-sm">Genera un acceso para descargar y ejecutar ARPKNXGUARD.</p></div>
+          <p className="text-muted-foreground mt-1 text-sm">Genera un acceso para descargar y ejecutar {product === "PREMIUM" ? "ARPKNXGUARD PREMIUM" : "ARPKNXGUARD"}.</p></div>
       </div>
       <Button className="mt-6" onClick={() => void generate()} disabled={busy}>
         {busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}
@@ -96,8 +117,8 @@ export default function ArpKnxGuardAdmin() {
       </div>
       <div className="mt-6 flex items-center gap-3">
         <input
-          type="number" min="0" max="1000" step="0.5" value={creditCost}
-          onChange={event => setCreditCost(event.target.value)}
+          type="number" min="0" max="1000" step="0.5" value={activeCreditCost}
+          onChange={event => setActiveCreditCost(event.target.value)}
           className="border-border bg-background w-32 rounded-lg border px-3 py-2 font-mono text-sm"
           aria-label="Costo en créditos" />
         <Button onClick={() => void saveCost()} disabled={costBusy}>
