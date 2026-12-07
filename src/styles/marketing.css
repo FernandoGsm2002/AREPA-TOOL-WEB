@@ -7,6 +7,11 @@ body.site-body.marketing-site {
   --site-muted: #a9b5c3;
   --site-line: #2b3542;
   --site-gold: #69b4ff;
+  --primary: #69b4ff;
+  --primary-foreground: #08131e;
+  --ring: #69b4ff;
+  --accent: #1b3047;
+  --accent-foreground: #d8ecff;
   --font-display: 'Geist Variable', 'Geist', sans-serif;
   --font-heading: 'Geist Variable', 'Geist', sans-serif;
   background: var(--site-bg);
@@ -73,39 +78,26 @@ body.site-body.marketing-site .nav-resources > div a { display: block; border-ra
 .product-preview__frame a { display: block; }
 .product-preview__frame img { display: block; width: 100%; height: auto; }
 .product-preview figcaption { margin-top: 1rem; text-align: center; font-size: .72rem; color: #9eacbc; line-height: 1.5; }
-body.site-body.marketing-site .brand-marquee { background: var(--site-bg); border: none; padding-bottom: 1.5rem; }
-body.site-body.marketing-site .brand-marquee__track { width: 100%; animation: none; }
-body.site-body.marketing-site .brand-marquee__group { width: 100%; justify-content: center; flex-wrap: wrap; gap: 1.7rem 2.25rem; padding: 1.2rem 1.5rem; }
-body.site-body.marketing-site .brand-marquee__group[aria-hidden='true'] { display: none; }
-body.site-body.marketing-site .brand-marquee__viewport { mask-image: none; }
-body.site-body.marketing-site .brand-marquee__item { width: 5.5rem; opacity: 1; }
-body.site-body.marketing-site .brand-marquee__item img { height: 1.3rem; opacity: .75; filter: grayscale(1) invert(1); }
-body.site-body.marketing-site .xiaomi-announcement { margin: 1.5rem auto 0; width: min(100% - 3rem, 76rem); border: 1px solid #38312a; border-radius: 16px; background: #15120f; }
+body.site-body.marketing-site .brand-marquee { background: var(--site-bg); border-color: var(--site-line); }
+body.site-body.marketing-site .xiaomi-announcement { margin: 1.5rem auto 0; width: min(100% - 3rem, 76rem); border: 1px solid #35475b; border-radius: 16px; background: #111a27; }
 body.site-body.marketing-site .xiaomi-announcement__inner { min-height: auto; padding: 1.3rem 1.5rem; gap: 1rem 1.5rem; }
 body.site-body.marketing-site .xiaomi-announcement__main { flex: 1 1 20rem; gap: .75rem; }
 body.site-body.marketing-site .xiaomi-announcement__art { width: 4.5rem; height: 4.5rem; }
 body.site-body.marketing-site .xiaomi-announcement__copy strong { font-size: 1.25rem; font-weight: 600; max-width: none; }
-body.site-body.marketing-site .xiaomi-announcement__subline { color: #c7b69e; font-size: .8rem; }
+body.site-body.marketing-site .xiaomi-announcement__subline { color: #afc4d9; font-size: .8rem; }
 body.site-body.marketing-site .xiaomi-announcement__details { flex: 1 1 32rem; }
 body.site-body.marketing-site .xiaomi-announcement__facts { gap: .7rem 1.25rem; }
-body.site-body.marketing-site .xiaomi-announcement__fact { border: none; border-radius: 0; background: transparent; padding: .25rem 0; font-size: .9rem; font-weight: 600; color: #e6d3b5; }
+body.site-body.marketing-site .xiaomi-announcement__fact { border: none; border-radius: 0; background: transparent; padding: .25rem 0; font-size: .9rem; font-weight: 600; color: #cfe0f2; }
 body.site-body.marketing-site .xiaomi-announcement__fact[data-state='online'] { background: transparent; color: #9edbb8; }
-body.site-body.marketing-site .xiaomi-announcement__fact[data-state='offline'], body.site-body.marketing-site .xiaomi-announcement__fact[data-state='unknown'] { color: #ffc88a; }
-body.site-body.marketing-site .xiaomi-announcement__estimate { font-size: .75rem; color: #bcb3a5; }
+body.site-body.marketing-site .xiaomi-announcement__fact[data-state='offline'], body.site-body.marketing-site .xiaomi-announcement__fact[data-state='unknown'] { color: #ffa8a8; }
+body.site-body.marketing-site .xiaomi-announcement__estimate { font-size: .75rem; color: #aabbd0; }
 body.site-body.marketing-site .xiaomi-announcement__action { font-size: .75rem; }
 .marketing-heading :is(h1,h2) { margin: 0; font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.1; font-weight: 500; max-width: 18ch; }
 .marketing-heading > p { margin-top: 1.25rem; max-width: 58ch; color: var(--site-muted); font-size: 1rem; line-height: 1.7; }
 .marketing-heading--center { text-align: center; max-width: 48rem; margin-inline: auto; }
 .marketing-heading--center :is(h1,h2) { max-width: none; }
 .marketing-heading--center > p { margin-inline: auto; }
-.resource-section, .license-section, .release-showcase, .faq-section { padding-block: 6.5rem; }
-.resource-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.5rem; margin-top: 3rem; }
-.resource-item { border-top: 1px solid #3c4146; padding-top: 1.6rem; }
-.resource-item > svg { color: var(--site-gold); }
-.resource-item h3 { font-size: 1.25rem; margin-top: 1.3rem; font-weight: 550; }
-.resource-item p { color: var(--site-muted); font-size: .9rem; line-height: 1.7; margin-top: .7rem; max-width: 35ch; }
-.resource-item span { display: flex; align-items: center; gap: .65rem; font-size: .83rem; margin-top: 1.3rem; }
-.resource-item:hover span { color: var(--site-gold); }
+.license-section, .release-showcase, .faq-section { padding-block: 6.5rem; }
 .license-section { background: #10151c; border-block: 1px solid #263140; }
 .license-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; margin-top: 3.5rem; }
 .license-plan { padding: 2rem; border: 1px solid #34383b; background: #171d26; border-radius: 16px; min-width: 0; }
@@ -119,8 +111,8 @@ body.site-body.marketing-site .xiaomi-announcement__action { font-size: .75rem; 
 .license-plan__price { display: flex; gap: .6rem; align-items: baseline; border-top: 1px solid #383c40; padding-top: 1.6rem; margin-bottom: 1.8rem; font-variant-numeric: tabular-nums; }
 .license-plan__price strong { font-size: 4rem; font-weight: 500; line-height: 1; letter-spacing: -.04em; }
 .license-plan__price span { color: var(--site-muted); font-size: .85rem; }
-.license-plan .marketing-button { display: flex; width: 100%; background: #f0f1ef; color: #171819; }
-.license-plan .marketing-button:hover { background: #d4d9dc; }
+.license-plan .marketing-button { display: flex; width: 100%; background: #283648; color: #eaf3fd; }
+.license-plan .marketing-button:hover { background: #334960; }
 .license-plan__activation { display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .68rem; color: var(--site-muted); text-align: center; margin-top: .85rem; }
 .license-plan--annual { background: #182b40; border-color: #447bb2; color: #f1f6fc; }
 .license-plan--annual :is(.license-plan__description,.license-plan__top,.license-plan li,.license-plan__activation,.license-plan__price span) { color: #b2c1d1; }
@@ -161,12 +153,6 @@ body.site-body.marketing-site .xiaomi-announcement__action { font-size: .75rem; 
 .faq-item:first-child { border-top: 1px solid var(--site-line); }
 .faq-item summary:hover { color: var(--site-gold); }
 .faq-item p { color: var(--site-muted); font-size: .9rem; line-height: 1.75; padding-bottom: 1.4rem; max-width: 65ch; }
-.start-section { padding: 0 0 5rem; }
-.start-section__inner { border-radius: 16px; background: #171e28; padding: 3.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: center; }
-.start-section ol { display: grid; gap: 1.3rem; }
-.start-section li { display: flex; align-items: center; gap: .9rem; font-size: .95rem; }
-.start-section li span { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border: 1px solid #62615b; border-radius: 50%; color: var(--site-gold); font-variant-numeric: tabular-nums; font-size: .8rem; }
-.start-section__actions { display: flex; flex-wrap: wrap; gap: .75rem; grid-column: 1/-1; }
 body.site-body.marketing-site .site-footer { background: #0b0e13; border-color: var(--site-line); }
 body.site-body.marketing-site .site-footer-column h2 { color: #eceeea; font-family: var(--font-sans); font-size: .85rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 body.site-body.marketing-site .site-footer-column :is(p,a) { font-size: .8rem; }
@@ -211,14 +197,10 @@ body.site-body.marketing-site .changelog-window { border-radius: 14px; }
   .license-plan__description { min-height: 0; }
   .license-plan h3 { margin-top: 1rem; }
   .license-plan ul { margin-block: 1.25rem; }
-  .resource-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .resource-item p { max-width: 60ch; }
-  .resource-item h3 { margin-top: 1rem; }
-  .resource-section, .license-section, .release-showcase, .faq-section { padding-block: 4.5rem; }
+  .license-section, .release-showcase, .faq-section { padding-block: 4.5rem; }
   .service-credits { grid-template-columns: auto 1fr; padding: 1.5rem; gap: 1rem; }
   .service-credits__price { grid-column: 2; }
   .service-credits .marketing-button { grid-column: 2; }
-  .start-section__inner { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
   .product-hero__foot { flex-direction: column; align-items: flex-start; padding-top: 2.5rem; }
 }
 @media (max-width: 479px) {
@@ -230,16 +212,12 @@ body.site-body.marketing-site .changelog-window { border-radius: 14px; }
   .product-hero__copy > p { font-size: .95rem; }
   .product-hero__actions .marketing-button { width: 100%; }
   .product-hero__proof { gap: .6rem 1rem; }
-  body.site-body.marketing-site .brand-marquee__group { gap: 1.2rem 1.5rem; }
-  body.site-body.marketing-site .brand-marquee__item { width: 4.2rem; }
   body.site-body.marketing-site .xiaomi-announcement { width: calc(100% - 2rem); }
   body.site-body.marketing-site .xiaomi-announcement__inner { padding: 1.2rem; }
   body.site-body.marketing-site .xiaomi-announcement__facts { display: flex; }
   body.site-body.marketing-site .xiaomi-announcement__copy strong { font-size: 1.1rem; }
   .license-plan { padding: 1.5rem; }
   .marketing-heading :is(h1,h2) { font-size: 2.25rem; }
-  .start-section__inner { padding: 1.75rem; }
-  .start-section__actions .marketing-button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.site-body.marketing-site *, body.site-body.marketing-site *::before, body.site-body.marketing-site *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }

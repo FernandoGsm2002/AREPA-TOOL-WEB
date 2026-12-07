@@ -6,7 +6,7 @@ const particles = Array.from({ length: 30 }, (_, index) => ({
   delay: (index % 8) * 55,
   duration: 1150 + ((index * 71) % 650),
   drift: -80 + ((index * 29) % 160),
-  color: ["#f6b94c", "#f5f5f2", "#aeb3b8", "#d49934"][index % 4],
+  color: ["#69b4ff", "#f1f6fc", "#aebdcc", "#386eab"][index % 4],
   rotation: (index * 47) % 360,
 }));
 
