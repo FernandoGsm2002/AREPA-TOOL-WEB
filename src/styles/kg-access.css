@@ -81,7 +81,6 @@
 .access-download-label svg { width: .9rem; height: .9rem; }
 .access-download .access-button { background: var(--access-green); color: #092314; }
 .access-download .access-button:hover { background: #a3e5bd; }
-.access-download p { margin: .55rem 0 0; color: var(--access-muted); font-size: .67rem; text-align: center; font-variant-numeric: tabular-nums; }
 .access-run-label { display: flex; align-items: center; gap: .5rem; margin-top: .75rem; padding: .65rem .75rem; border-radius: 9px; background: var(--access-raised); color: var(--access-text); font-size: .72rem; }
 .access-run-label svg { width: .85rem; height: .85rem; color: var(--access-accent); }
 .access-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding: 0 .25rem; color: var(--access-muted); font-size: .7rem; }

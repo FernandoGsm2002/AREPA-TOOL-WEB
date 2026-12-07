@@ -101,7 +101,6 @@ const metrics = premium
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
                   Descargar {productName}
                 </a>
-                <p id="download-expiry"></p>
               </div>
             </div>
           </section>
@@ -150,7 +149,6 @@ const metrics = premium
     const status = document.getElementById("status");
     const downloadSection = document.getElementById("download-section");
     const downloadLink = document.getElementById("download-link");
-    const downloadExpiry = document.getElementById("download-expiry");
     const normalizedApiBase = apiBase.replace(/\/$/, "");
     const apiOrigin = new URL(normalizedApiBase).origin;
     const downloadPattern = new RegExp(`^${premium ? "/api/arpknxguard-premium" : "/api/arpknxguard"}/download/[A-Za-z0-9_-]{43}$`);
@@ -207,7 +205,6 @@ const metrics = premium
         const downloadUrl = new URL(result.downloadPath, apiOrigin);
         if (downloadUrl.origin !== apiOrigin) throw new Error("INVALID_RESPONSE");
         downloadLink.href = downloadUrl.href;
-        downloadExpiry.textContent = `Available until ${new Date(result.expiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
         downloadSection.hidden = false;
         status.textContent = "Code verified. Your download is ready.";
         status.className = "access-status is-success";
