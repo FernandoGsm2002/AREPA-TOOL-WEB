@@ -72,7 +72,7 @@ export const localeCopy = {
       buyNow: "Comprar ahora",
       reseller: "Comprar a distribuidores",
       plans: [
-        { eyebrow: "ArepaTool Credits", name: "Crédito de servicio", duration: "1 crédito", price: "1.5", description: "1 crédito = 1.5 USDT para servicios compatibles." },
+        { eyebrow: "ArepaTool Credits", name: "Crédito de servicio", duration: "1 crédito", price: "1.x", description: "1 crédito = 1.x USDT para servicios compatibles." },
         { eyebrow: "ArepaTool Pro", name: "Profesional", duration: "3 meses", price: "1x", description: "Acceso profesional para tu taller." },
         { eyebrow: "ArepaTool Pro", name: "Profesional", duration: "6 meses", price: "2x", description: "El plan equilibrado para técnicos activos." },
         { eyebrow: "ArepaTool Pro", name: "Profesional", duration: "1 año", price: "3x", description: "Acceso anual para tu trabajo diario." },
@@ -171,7 +171,7 @@ export const localeCopy = {
     hero: { kicker: "🚀 AREPATOOL v3.0.8", titleAccent: "Season’s new service methods.", description: "HONOR original IMEI repair via ADB, Security Plugin removal for Infinix, TECNO and itel, and arpknxGuard for KG Locked.", platform: "Windows", license: "Protected license", licenseCta: "View license", downloadCta: "Download latest version", proofLabel: "Core modules", tagline: "More device support for the season", mascotAlt: "Christmas ArepaTool mascot working on a Windows computer" },
     release: { kicker: "NOW AVAILABLE", whatsNew: "12/05/2026 · ArepaTool v3.0.8", stable: "current" },
     pricing: { kicker: "ArepaTool licensing", title: "Choose your plan", description: "Our updates are always free. Access every release with an active ArepaTool license.", popular: "Popular", price: "Price /", buyNow: "Buy Now", reseller: "Buy From Resellers", plans: [
-      { eyebrow: "ArepaTool Credits", name: "Service credit", duration: "1 credit", price: "1.5", description: "1 credit = 1.5 USDT for supported services." },
+      { eyebrow: "ArepaTool Credits", name: "Service credit", duration: "1 credit", price: "1.x", description: "1 credit = 1.x USDT for supported services." },
       { eyebrow: "ArepaTool Pro", name: "Professional", duration: "3 months", price: "1x", description: "Professional access for your workshop." },
       { eyebrow: "ArepaTool Pro", name: "Professional", duration: "6 months", price: "2x", description: "The balanced plan for active unlockers." },
       { eyebrow: "ArepaTool Pro", name: "Professional", duration: "1 year", price: "3x", description: "Full-year access for your daily work." },
@@ -195,7 +195,7 @@ export const localeCopy = {
     hero: { kicker: "🚀 AREPATOOL v3.0.8", titleAccent: "Novos métodos para esta temporada.", description: "Reparo do IMEI original HONOR via ADB, remoção do Security Plugin em Infinix, TECNO e itel e arpknxGuard para KG Locked.", platform: "Windows", license: "Licença protegida", licenseCta: "Ver licença", downloadCta: "Baixar versão atual", proofLabel: "Módulos principais", tagline: "Mais suporte a aparelhos nesta temporada", mascotAlt: "Mascote natalino da ArepaTool trabalhando em um computador Windows" },
     release: { kicker: "JÁ DISPONÍVEL", whatsNew: "05/12/2026 · ArepaTool v3.0.8", stable: "atual" },
     pricing: { kicker: "Licenciamento ArepaTool", title: "Escolha seu plano", description: "Nossas atualizações são sempre gratuitas. Acesse cada versão com uma licença ArepaTool ativa.", popular: "Popular", price: "Preço /", buyNow: "Comprar agora", reseller: "Comprar com revendedores", plans: [
-      { eyebrow: "ArepaTool Credits", name: "Crédito de serviço", duration: "1 crédito", price: "1.5", description: "1 crédito = 1.5 USDT para serviços compatíveis." },
+      { eyebrow: "ArepaTool Credits", name: "Crédito de serviço", duration: "1 crédito", price: "1.x", description: "1 crédito = 1.x USDT para serviços compatíveis." },
       { eyebrow: "ArepaTool Pro", name: "Profissional", duration: "3 meses", price: "1x", description: "Acesso profissional para sua oficina." },
       { eyebrow: "ArepaTool Pro", name: "Profissional", duration: "6 meses", price: "2x", description: "O plano equilibrado para unlockers ativos." },
       { eyebrow: "ArepaTool Pro", name: "Profissional", duration: "1 ano", price: "3x", description: "Acesso anual para o seu trabalho diário." },
