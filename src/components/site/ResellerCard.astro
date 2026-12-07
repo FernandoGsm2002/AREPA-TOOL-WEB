@@ -1,7 +1,7 @@
 ---
 import { Globe, ShieldCheck } from "lucide-react";
 import type { Reseller } from "@/lib/site-data";
-import { WhatsAppIcon, TelegramIcon } from "@/components/icons/BrandIcons";
+import { WhatsAppIcon, TelegramIcon, YouTubeIcon } from "@/components/icons/BrandIcons";
 import PaymentMethods from "@/components/site/PaymentMethods.astro";
 import { getLocaleCopy, type Locale } from "@/lib/i18n";
 
@@ -13,12 +13,12 @@ interface Props {
 
 const { reseller, verifiedLabel, locale = "es" } = Astro.props;
 const copy = getLocaleCopy(locale);
-const iconFor = { whatsapp: WhatsAppIcon, telegram: TelegramIcon, globe: Globe };
+const iconFor = { whatsapp: WhatsAppIcon, telegram: TelegramIcon, globe: Globe, youtube: YouTubeIcon };
 const labelFor = locale === "en"
-  ? { whatsapp: "WhatsApp", telegram: "Telegram", globe: "Website" }
+  ? { whatsapp: "WhatsApp", telegram: "Telegram", globe: "Website", youtube: "YouTube" }
   : locale === "pt-br"
-    ? { whatsapp: "WhatsApp", telegram: "Telegram", globe: "Site" }
-    : { whatsapp: "WhatsApp", telegram: "Telegram", globe: "Sitio web" };
+    ? { whatsapp: "WhatsApp", telegram: "Telegram", globe: "Site", youtube: "YouTube" }
+    : { whatsapp: "WhatsApp", telegram: "Telegram", globe: "Sitio web", youtube: "YouTube" };
 const flags: Record<string, string> = {
   "Perú": "🇵🇪",
   "Argentina": "🇦🇷",

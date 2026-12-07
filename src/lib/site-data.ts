@@ -432,7 +432,7 @@ export interface Reseller {
   role: "distributor" | "reseller";
   owner?: boolean;
   phone?: string;
-  links: { icon: "whatsapp" | "telegram" | "globe"; href: string; label?: string }[];
+  links: { icon: "whatsapp" | "telegram" | "globe" | "youtube"; href: string; label?: string }[];
 }
 
 export type ResellerPaymentMethod = "binance" | "paypal" | "bcp" | "yape" | "banks-pe" | "banks-ar" | "banks-mx" | "banks-co" | "banks-ve" | "banks-ec";
@@ -473,6 +473,7 @@ export const resellers: Reseller[] = [
       { icon: "globe", href: "https://gsm-prime.com/" },
       { icon: "whatsapp", href: "https://wa.me/51971584775" },
       { icon: "telegram", href: "https://t.me/gsm_prime" },
+      { icon: "youtube", href: "https://www.youtube.com/@GSMPrimeNext" },
     ],
   },
   {

@@ -3,7 +3,7 @@ import type { Locale } from './i18n';
 export const marketingCopy = {
   es: {
     headline: 'Más soluciones.', accent: 'Una sola herramienta.', intro: 'ArepaTool reúne herramientas de servicio para Android y Apple en tu PC. Consulta la compatibilidad, elige tu módulo y prepara el próximo trabajo de tu taller.', download: 'Descargar para Windows', plans: 'Ver licencias', models: 'Consultar modelos', proof: ['Android y Apple', 'Actualizaciones incluidas', 'Resellers oficiales'],
-    preview: 'Explora los módulos', previewNote: 'Vista ilustrativa de los módulos. La disponibilidad depende del equipo.', workspace: 'Tu espacio de trabajo', available: 'Cobertura y herramientas',
+    preview: 'Explora los módulos', previewNote: 'Interfaz real de ArepaTool para Windows.', workspace: 'Tu espacio de trabajo', available: 'Cobertura y herramientas',
     modules: [
       { name: 'Android', title: 'Las marcas de tu día a día.', description: 'Samsung, Motorola y Xiaomi, con operaciones organizadas por marca y modo de conexión.', items: ['Samsung · ADB y Download Mode', 'Motorola · MediaTek y Fastboot', 'Xiaomi · Mi Assistant Mode'] },
       { name: 'MediaTek', title: 'Un espacio para MediaTek.', description: 'Consulta las funciones disponibles para el modelo y la versión de tu dispositivo.', items: ['Infinix · TECNO · Itel', 'Herramientas en modo Meta', 'Gestión de particiones'] },
@@ -27,7 +27,7 @@ export const marketingCopy = {
   },
   en: {
     headline: 'More solutions.', accent: 'One tool.', intro: 'ArepaTool brings Android and Apple servicing tools to your PC. Check compatibility, choose a module and prepare for your workshop’s next job.', download: 'Download for Windows', plans: 'View licenses', models: 'Browse supported models', proof: ['Android & Apple', 'Updates included', 'Official resellers'],
-    preview: 'Explore the modules', previewNote: 'Illustrative module preview. Availability depends on the device.', workspace: 'Your workspace', available: 'Coverage & tools',
+    preview: 'Explore the modules', previewNote: 'Actual ArepaTool interface for Windows.', workspace: 'Your workspace', available: 'Coverage & tools',
     modules: [
       { name: 'Android', title: 'The brands on your bench.', description: 'Samsung, Motorola and Xiaomi, with operations organized by brand and connection mode.', items: ['Samsung · ADB & Download Mode', 'Motorola · MediaTek & Fastboot', 'Xiaomi · Mi Assistant Mode'] },
       { name: 'MediaTek', title: 'A workspace for MediaTek.', description: 'Check the available features for your exact device model and version.', items: ['Infinix · TECNO · Itel', 'Meta mode tools', 'Partition management'] },
@@ -50,7 +50,7 @@ export const marketingCopy = {
   },
   'pt-br': {
     headline: 'Mais soluções.', accent: 'Uma só ferramenta.', intro: 'A ArepaTool reúne ferramentas de serviço para Android e Apple no seu PC. Consulte a compatibilidade, escolha o módulo e prepare o próximo trabalho da sua oficina.', download: 'Baixar para Windows', plans: 'Ver licenças', models: 'Consultar modelos', proof: ['Android e Apple', 'Atualizações incluídas', 'Revendedores oficiais'],
-    preview: 'Explore os módulos', previewNote: 'Prévia ilustrativa dos módulos. A disponibilidade depende do aparelho.', workspace: 'Seu espaço de trabalho', available: 'Compatibilidade e ferramentas',
+    preview: 'Explore os módulos', previewNote: 'Interface real da ArepaTool para Windows.', workspace: 'Seu espaço de trabalho', available: 'Compatibilidade e ferramentas',
     modules: [
       { name: 'Android', title: 'As marcas do seu dia a dia.', description: 'Samsung, Motorola e Xiaomi, com operações organizadas por marca e modo de conexão.', items: ['Samsung · ADB e Download Mode', 'Motorola · MediaTek e Fastboot', 'Xiaomi · Mi Assistant Mode'] },
       { name: 'MediaTek', title: 'Um espaço para MediaTek.', description: 'Consulte as funções disponíveis para o modelo e a versão do seu aparelho.', items: ['Infinix · TECNO · Itel', 'Ferramentas no modo Meta', 'Gerenciamento de partições'] },

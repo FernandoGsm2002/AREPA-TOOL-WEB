@@ -18,6 +18,14 @@ export function TelegramIcon({ className, class: astroClass, width = 24, height 
   );
 }
 
+export function YouTubeIcon({ className, class: astroClass, width = 24, height = 24, ...props }: BrandIconProps) {
+  return (
+    <svg {...props} width={width} height={height} viewBox="0 0 24 24" fill="currentColor" className={className ?? astroClass} aria-hidden="true">
+      <path d="M23.5 7.1a3 3 0 0 0-2.1-2.1C19.5 4.5 12 4.5 12 4.5S4.5 4.5 2.6 5A3 3 0 0 0 .5 7.1 31 31 0 0 0 0 12a31 31 0 0 0 .5 4.9A3 3 0 0 0 2.6 19c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-4.9ZM9.6 15.8V8.2L16 12l-6.4 3.8Z" />
+    </svg>
+  );
+}
+
 export function WindowsIcon({ className, class: astroClass, width = 24, height = 24, ...props }: BrandIconProps) {
   return (
     <svg {...props} width={width} height={height} viewBox="0 0 24 24" fill="currentColor" className={className ?? astroClass} aria-hidden="true">
