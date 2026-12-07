@@ -1,0 +1,111 @@
+.access-page {
+  --access-bg: #08090c;
+  --access-card: #111318;
+  --access-raised: #181b22;
+  --access-border: #292e37;
+  --access-text: #f4f5f7;
+  --access-muted: #a0a7b3;
+  --access-accent: #f6b94c;
+  --access-green: #7ed7a4;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 2.5rem;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(246, 185, 76, .09), transparent 28rem),
+    radial-gradient(circle at 90% 90%, rgba(85, 120, 255, .07), transparent 30rem),
+    var(--access-bg);
+  color: var(--access-text);
+  font-family: 'Geist Variable', 'Geist', sans-serif;
+  line-height: 1.6;
+}
+.access-page *, .access-page *::before, .access-page *::after { box-sizing: border-box; }
+.access-page [hidden] { display: none !important; }
+.access-page :is(a, button, input):focus-visible { outline: 2px solid var(--access-accent); outline-offset: 3px; }
+.access-page a { color: inherit; }
+.access-shell { width: min(100%, 70rem); margin-inline: auto; }
+.access-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 3rem; }
+.access-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.access-brand img { width: 2.35rem; height: 2.35rem; border-radius: 10px; object-fit: contain; }
+.access-brand span { font-size: .82rem; font-weight: 650; letter-spacing: .06em; }
+.access-product-switch { display: inline-flex; padding: .25rem; border: 1px solid var(--access-border); border-radius: 10px; background: rgba(17, 19, 24, .85); }
+.access-product-switch a { padding: .45rem .65rem; border-radius: 7px; color: var(--access-muted); font-size: .72rem; text-decoration: none; }
+.access-product-switch a.is-active { background: var(--access-raised); color: var(--access-text); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.access-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(24rem, 1.08fr); gap: 4rem; align-items: center; }
+.access-hero { min-width: 0; }
+.access-badge { display: inline-flex; align-items: center; gap: .45rem; padding: .38rem .65rem; border: 1px solid #54452a; border-radius: 999px; background: rgba(246,185,76,.07); color: #e8c985; font-size: .72rem; font-weight: 550; }
+.access-badge svg { width: .8rem; height: .8rem; }
+.access-hero h1 { max-width: 10ch; margin: 1.25rem 0 1rem; font-size: clamp(2.75rem, 5.3vw, 4.65rem); font-weight: 570; letter-spacing: -.055em; line-height: 1.02; }
+.access-hero h1 span { color: var(--access-accent); }
+.access-hero > p { max-width: 43ch; margin: 0; color: var(--access-muted); font-size: .98rem; line-height: 1.8; }
+.access-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 2rem; }
+.access-metric { padding: .9rem 1rem; border: 1px solid var(--access-border); border-radius: 12px; background: rgba(17,19,24,.72); }
+.access-metric small { display: block; color: var(--access-muted); font-size: .67rem; }
+.access-metric strong { display: block; margin-top: .25rem; font-size: .82rem; font-weight: 550; line-height: 1.4; }
+.access-card { overflow: hidden; border: 1px solid var(--access-border); border-radius: 18px; background: rgba(17,19,24,.94); box-shadow: 0 24px 70px rgba(0,0,0,.35); }
+.access-card-header { padding: 1.35rem 1.5rem 1.15rem; border-bottom: 1px solid var(--access-border); }
+.access-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.access-card-heading h2 { margin: 0; font-size: 1.02rem; font-weight: 600; }
+.access-card-heading span { color: var(--access-muted); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.access-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: 1rem; }
+.access-progress i { height: 3px; border-radius: 99px; background: #333944; }
+.access-progress i:first-child { background: var(--access-accent); }
+.access-steps { padding: 0 1.5rem; }
+.access-step { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .9rem; padding: 1.35rem 0; border-bottom: 1px solid var(--access-border); }
+.access-step:last-child { border-bottom: 0; }
+.access-step-number { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid #55462a; border-radius: 9px; color: var(--access-accent); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.access-step-content { min-width: 0; }
+.access-step-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.access-step-title h3 { margin: 0; font-size: .92rem; font-weight: 580; }
+.access-step-title span { color: var(--access-muted); font-size: .62rem; }
+.access-step-content > p { margin: .4rem 0 0; color: var(--access-muted); font-size: .78rem; line-height: 1.65; }
+.access-button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; min-height: 2.85rem; margin-top: .9rem; padding: .7rem .9rem; border: 1px solid transparent; border-radius: 9px; background: var(--access-accent); color: #211706; font: 600 .8rem/1.4 'Geist Variable', 'Geist', sans-serif; text-align: center; text-decoration: none; cursor: pointer; transition: background-color .18s, border-color .18s, transform .18s; }
+.access-button:hover { background: #ffce76; }
+.access-button:active { transform: translateY(1px); }
+.access-button:disabled { cursor: wait; opacity: .58; }
+.access-button svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.access-button-secondary { border-color: #3a404b; background: var(--access-raised); color: var(--access-text); }
+.access-button-secondary:hover { border-color: #606977; background: #222730; }
+.access-code-label { display: block; margin-top: .8rem; color: var(--access-muted); font-size: .68rem; }
+.access-input-wrap { position: relative; margin-top: .4rem; }
+.access-input-wrap svg { position: absolute; top: 50%; left: .8rem; width: 1rem; height: 1rem; transform: translateY(-50%); color: var(--access-muted); pointer-events: none; }
+.access-input-wrap input { width: 100%; height: 3.2rem; padding: 0 .75rem 0 2.3rem; border: 1px solid #414855; border-radius: 9px; background: #0b0d11; color: var(--access-text); font: 550 1.15rem/1 'Geist Variable', 'Geist', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .23em; text-align: center; caret-color: var(--access-accent); }
+.access-input-wrap input::placeholder { color: #737b88; }
+.access-input-wrap input:focus { border-color: var(--access-accent); }
+.access-status { display: flex; align-items: flex-start; gap: .5rem; margin-top: .75rem; padding: .65rem .75rem; border: 1px solid var(--access-border); border-radius: 9px; color: var(--access-muted); background: rgba(255,255,255,.02); font-size: .73rem; line-height: 1.55; }
+.access-status:empty { display: none; }
+.access-status.is-error { border-color: #633a3a; background: rgba(210,90,80,.08); color: #f0aaa3; }
+.access-status.is-success { border-color: #31543f; background: rgba(80,180,115,.08); color: var(--access-green); }
+.access-download { margin-top: .8rem; padding: .85rem; border: 1px solid #31543f; border-radius: 11px; background: rgba(80,180,115,.065); }
+.access-download-label { display: flex; align-items: center; gap: .45rem; color: var(--access-green); font-size: .73rem; font-weight: 550; }
+.access-download-label svg { width: .9rem; height: .9rem; }
+.access-download .access-button { background: var(--access-green); color: #092314; }
+.access-download .access-button:hover { background: #a3e5bd; }
+.access-download p { margin: .55rem 0 0; color: var(--access-muted); font-size: .67rem; text-align: center; font-variant-numeric: tabular-nums; }
+.access-run-label { display: flex; align-items: center; gap: .5rem; margin-top: .75rem; padding: .65rem .75rem; border-radius: 9px; background: var(--access-raised); color: var(--access-text); font-size: .72rem; }
+.access-run-label svg { width: .85rem; height: .85rem; color: var(--access-accent); }
+.access-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding: 0 .25rem; color: var(--access-muted); font-size: .7rem; }
+.access-footer span { display: inline-flex; align-items: center; gap: .45rem; }
+.access-footer svg { width: .85rem; height: .85rem; }
+.access-footer strong { color: #d8dde4; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .access-layout { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .access-hero h1 { max-width: 14ch; }
+  .access-hero > p { max-width: 60ch; }
+}
+@media (max-width: 600px) {
+  .access-page { padding: 1.25rem 1rem 1.75rem; }
+  .access-topbar { align-items: flex-start; margin-bottom: 2rem; }
+  .access-brand span { font-size: .72rem; }
+  .access-product-switch a { padding: .35rem .5rem; font-size: .65rem; }
+  .access-hero h1 { margin-top: 1rem; font-size: clamp(2.35rem, 11vw, 3.4rem); }
+  .access-hero > p { font-size: .88rem; }
+  .access-metrics { margin-top: 1.35rem; }
+  .access-card-header, .access-steps { padding-inline: 1.1rem; }
+  .access-layout { gap: 1.5rem; }
+  .access-footer { align-items: flex-start; flex-direction: column; gap: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .access-page *, .access-page *::before, .access-page *::after { transition: none !important; animation: none !important; }
+}
