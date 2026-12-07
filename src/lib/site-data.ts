@@ -465,7 +465,7 @@ export const resellers: Reseller[] = [
   {
     name: "GSM Prime",
     logo: "/pngs/gsm-prime.jpg",
-    region: "Worldwide",
+    region: "Perú · Worldwide",
     paymentMethods: ["binance", "yape"],
     role: "reseller",
     phone: "+51 971 584 775",
