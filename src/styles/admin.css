@@ -7,8 +7,8 @@
 .admin-navigation-item { display: flex; flex: 0 0 auto; align-items: center; width: 100%; gap: .7rem; min-height: 2.7rem; padding: .6rem .7rem; border-radius: 8px; text-align: left; color: #aeb3b8; font-size: .8rem; line-height: 1.4; transition: background-color .18s, color .18s; }
 .admin-navigation-item svg { flex-shrink: 0; opacity: .85; }
 .admin-navigation-item:hover { background: #202428; color: #fff; }
-.admin-navigation-item[aria-current='page'] { color: #cde7ff; background: #1b2b3c; }
-.admin-navigation-item[aria-current='page'] svg { color: #69b4ff; opacity: 1; }
+.admin-navigation-item[aria-current='page'] { color: #ffe0a5; background: #30271a; }
+.admin-navigation-item[aria-current='page'] svg { color: #f6b94c; opacity: 1; }
 .admin-session { border-top: 1px solid var(--border); padding: 1rem .3rem 0; margin-top: 1rem; }
 .admin-session p { padding: 0 .65rem .55rem; font-size: .75rem; color: var(--muted-foreground); overflow-wrap: anywhere; }
 .admin-session strong { color: var(--foreground); font-weight: 500; }

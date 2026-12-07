@@ -16,7 +16,7 @@ export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }
           <DialogClose asChild>
             <button
               type="button"
-              className="sticky top-3 z-20 ml-auto mr-3 mt-3 -mb-12 flex size-10 items-center justify-center rounded-full border border-white/20 bg-[#101112] text-white shadow-lg transition-colors hover:bg-[#242526] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200"
+              className="sticky top-3 z-20 ml-auto mr-3 mt-3 -mb-12 flex size-10 items-center justify-center rounded-full border border-white/20 bg-[#101112] text-white shadow-lg transition-colors hover:bg-[#242526] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
               aria-label={locale === "es" ? "Cerrar anuncio" : locale === "en" ? "Close announcement" : "Fechar anúncio"}
             >
               <X className="size-5" />
@@ -35,11 +35,11 @@ export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="site-update-trigger fixed bottom-5 left-5 z-40 inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-[#171819] px-4 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#242526] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200"
+          className="site-update-trigger fixed bottom-5 left-5 z-40 inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-[#171819] px-4 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#242526] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
           aria-label={reopenLabel}
           title={reopenLabel}
         >
-          <Rocket className="size-5 shrink-0 text-sky-300" />
+          <Rocket className="size-5 shrink-0 text-amber-300" />
           <span>{reopenLabel}</span>
         </button>
       )}
