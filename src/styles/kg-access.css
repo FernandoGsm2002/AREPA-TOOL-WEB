@@ -88,6 +88,11 @@
 .access-footer span { display: inline-flex; align-items: center; gap: .45rem; }
 .access-footer svg { width: .85rem; height: .85rem; }
 .access-footer strong { color: #d8dde4; font-weight: 500; }
+.access-promo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1rem; }
+.access-promo > div { display: flex; flex-direction: column; gap: .35rem; padding: .85rem 1rem; border: 1px solid var(--access-border); border-radius: 11px; background: rgba(17,19,24,.72); }
+.access-promo span { color: var(--access-muted); font-size: .7rem; }
+.access-promo a { color: #a9c4ff; font-size: .75rem; font-weight: 550; text-decoration: none; }
+.access-promo a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 900px) {
   .access-layout { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
@@ -105,6 +110,7 @@
   .access-card-header, .access-steps { padding-inline: 1.1rem; }
   .access-layout { gap: 1.5rem; }
   .access-footer { align-items: flex-start; flex-direction: column; gap: .4rem; }
+  .access-promo { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .access-page *, .access-page *::before, .access-page *::after { transition: none !important; animation: none !important; }
