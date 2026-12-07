@@ -463,6 +463,19 @@ export const resellers: Reseller[] = [
     ],
   },
   {
+    name: "GSM Prime",
+    logo: "/pngs/gsm-prime.jpg",
+    region: "Worldwide",
+    paymentMethods: ["binance", "yape"],
+    role: "reseller",
+    phone: "+51 971 584 775",
+    links: [
+      { icon: "globe", href: "https://gsm-prime.com/" },
+      { icon: "whatsapp", href: "https://wa.me/51971584775" },
+      { icon: "telegram", href: "https://t.me/gsm_prime" },
+    ],
+  },
+  {
     name: "PK Unlocker",
     logo: "/pngs/pk-unlocker.jpg",
     region: "Worldwide",
