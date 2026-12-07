@@ -14,16 +14,14 @@ const downloadName = premium ? "ARPKNXGUARD_PREMIUM.apk" : "ARPKNXGUARD.apk";
 const playProtectIntent = "intent://com.google.android.gsf.login.LoginActivity/#Intent;scheme=android-app;end";
 const metrics = premium
   ? [
-      ["Alcance", "KG30 · Full Fix"],
-      ["Compatibilidad", "Android 15 y 16"],
-      ["Restauración", "Cámara, notificaciones y ADB"],
-      ["Persistencia", "Protección al reiniciar"],
+      ["Method", "KG30 Premium"],
+      ["Compatibility", "Up to Android 17"],
+      ["Protection", "Anti-relock"],
     ]
   : [
-      ["Alcance", "Samsung Knox Guard"],
-      ["Compatibilidad", "Android 13 a 16"],
-      ["Protección", "Anti-relock verificado"],
-      ["Uso", "Un código por dispositivo"],
+      ["Method", "Samsung Knox Guard"],
+      ["Compatibility", "Up to Android 17"],
+      ["Protection", "Anti-relock"],
     ];
 ---
 
@@ -46,18 +44,20 @@ const metrics = premium
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.2 7.5 9.8 4.4-1.6 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
           Samsung · ArepaTool
         </div>
-        <h1 id="page-title">Activa <span>este teléfono.</span></h1>
-        <p>Tu código queda vinculado a este equipo. Completa tres pasos para descargar la APK y ejecutar la activación de forma segura.</p>
+        <h1 id="page-title">Activate <span>this device.</span></h1>
+        <p>{premium
+          ? "Premium is a solution for KG 3.0 (KG10) devices with camera and notification issues."
+          : "The code is linked to the SN, so you will not need to buy another one if it fails."}</p>
         <div class="access-metrics">
           {metrics.map(([label, value]) => <div class="access-metric"><small>{label}</small><strong>{value}</strong></div>)}
         </div>
       </section>
 
-      <section class="access-card" aria-label="Activar dispositivo">
+      <section class="access-card" aria-label="Activate device">
         <header class="access-card-header">
           <div class="access-card-heading">
-            <h2>Comienza aquí</h2>
-            <span>3 pasos</span>
+            <h2>Start here</h2>
+            <span>3 steps</span>
           </div>
           <div class="access-progress" aria-hidden="true"><i></i><i></i><i></i></div>
         </header>
@@ -66,11 +66,11 @@ const metrics = premium
           <section class="access-step" aria-labelledby="protect-title">
             <div class="access-step-number">01</div>
             <div class="access-step-content">
-              <div class="access-step-title"><h3 id="protect-title">Desactiva Play Protect</h3><span>PLAY STORE</span></div>
-              <p>Desactívalo en Play Store y vuelve aquí.</p>
+              <div class="access-step-title"><h3 id="protect-title">Disable Play Protect</h3><span>PLAY STORE</span></div>
+              <p>Disable it in Play Store, then come back here.</p>
               <a class="access-button access-button-secondary" href={playProtectIntent}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.2 7.5 9.8 4.4-1.6 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-                Abrir Play Protect
+                Open Play Protect
               </a>
             </div>
           </section>
@@ -78,24 +78,24 @@ const metrics = premium
           <section class="access-step" aria-labelledby="download-title">
             <div class="access-step-number">02</div>
             <div class="access-step-content">
-              <div class="access-step-title"><h3 id="download-title">Valida tu código</h3><span>APK</span></div>
-              <p>Ingresa tu código de seis caracteres para autorizar la descarga.</p>
+              <div class="access-step-title"><h3 id="download-title">Validate your code</h3><span>APK</span></div>
+              <p>Enter your six-character code to authorize the download.</p>
               <form id="authorize-form">
-                <label class="access-code-label" for="ticket-code">Código de acceso</label>
+                <label class="access-code-label" for="ticket-code">Access code</label>
                 <div class="access-input-wrap">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8-8M15 7l2 2M18 4l2 2"/></svg>
                   <input id="ticket-code" name="code" type="text" inputmode="text" pattern="[A-Za-z][0-9][A-Za-z][0-9][A-Za-z][0-9]" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" enterkeyhint="done" required placeholder="A1B2C3" aria-label="Código de seis caracteres" aria-describedby="status" style="text-transform: uppercase;" />
                 </div>
                 <button class="access-button" id="authorize-button" type="submit">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.2 7.5 9.8 4.4-1.6 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-                  <span>Validar y descargar</span>
+                  <span>Validate and download</span>
                 </button>
               </form>
               <p id="status" class="access-status" role="status" aria-live="polite"></p>
               <div class="access-download" id="download-section" hidden>
                 <div class="access-download-label">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
-                  Descarga autorizada
+                  Download authorized
                 </div>
                 <a class="access-button" id="download-link" href="#" download={downloadName}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
@@ -109,8 +109,8 @@ const metrics = premium
           <section class="access-step" aria-labelledby="run-title">
             <div class="access-step-number">03</div>
             <div class="access-step-content">
-              <div class="access-step-title"><h3 id="run-title">Instala y ejecuta</h3><span>LISTO</span></div>
-              <p>Abre la APK, ingresa el mismo código y pulsa:</p>
+              <div class="access-step-title"><h3 id="run-title">Install and run</h3><span>READY</span></div>
+              <p>Open the APK, enter the same code, and tap:</p>
               <div class="access-run-label">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
                 Run ArpKnxGuard Exploit
@@ -124,9 +124,9 @@ const metrics = premium
     <footer class="access-footer">
       <span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
-        Mantén el teléfono conectado a <strong>Wi-Fi</strong>
+        Keep the phone connected to <strong>Wi-Fi</strong>
       </span>
-      <span>{premium ? "Ruta Premium · /kgpre" : "Ruta Normal · /kg"}</span>
+      <span>{premium ? "Premium · /kgpre" : "Normal · /kg"}</span>
     </footer>
   </main>
 
@@ -144,11 +144,11 @@ const metrics = premium
     const apiOrigin = new URL(normalizedApiBase).origin;
     const downloadPattern = new RegExp(`^${premium ? "/api/arpknxguard-premium" : "/api/arpknxguard"}/download/[A-Za-z0-9_-]{43}$`);
     const messages = {
-      CODE_INVALID: "El código no es válido. Revísalo e inténtalo de nuevo.",
-      CODE_EXPIRED: "El código expiró. Genera uno nuevo en ArepaTool.",
-      CODE_ALREADY_USED: "Este código ya fue utilizado.",
-      CODE_REVOKED: "Este código fue revocado. Solicita uno nuevo.",
-      DOWNLOAD_EXPIRED: "El enlace expiró. Vuelve a validar el código."
+      CODE_INVALID: "The code is invalid. Check it and try again.",
+      CODE_EXPIRED: "The code has expired. Generate a new one in ArepaTool.",
+      CODE_ALREADY_USED: "This code has already been used.",
+      CODE_REVOKED: "This code has been revoked. Request a new one.",
+      DOWNLOAD_EXPIRED: "The link has expired. Validate your code again."
     };
 
     input.addEventListener("input", () => {
@@ -169,10 +169,10 @@ const metrics = premium
         return;
       }
       button.disabled = true;
-      buttonLabel.textContent = "Validando…";
+      buttonLabel.textContent = "Validating…";
       downloadSection.hidden = true;
       downloadLink.removeAttribute("href");
-      status.textContent = "Comprobando tu código…";
+      status.textContent = "Checking your code…";
       status.className = "access-status";
       try {
         const response = await fetch(`${normalizedApiBase}/download-authorize`, {
@@ -186,7 +186,7 @@ const metrics = premium
         const result = await response.json().catch(() => null);
         if (!response.ok || result?.success !== true) {
           const error = new Error(result?.error || `HTTP_${response.status}`);
-          error.userMessage = messages[error.message] || "No se pudo autorizar la descarga. Inténtalo nuevamente.";
+          error.userMessage = messages[error.message] || "Download authorization failed. Please try again.";
           throw error;
         }
         if (typeof result.downloadPath !== "string" || !downloadPattern.test(result.downloadPath)
@@ -196,16 +196,16 @@ const metrics = premium
         const downloadUrl = new URL(result.downloadPath, apiOrigin);
         if (downloadUrl.origin !== apiOrigin) throw new Error("INVALID_RESPONSE");
         downloadLink.href = downloadUrl.href;
-        downloadExpiry.textContent = `Disponible hasta las ${new Date(result.expiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+        downloadExpiry.textContent = `Available until ${new Date(result.expiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
         downloadSection.hidden = false;
-        status.textContent = "Código verificado. Tu descarga está lista.";
+        status.textContent = "Code verified. Your download is ready.";
         status.className = "access-status is-success";
       } catch (error) {
-        status.textContent = error.userMessage || "No hay conexión con el servidor. Revisa Internet e inténtalo de nuevo.";
+        status.textContent = error.userMessage || "Unable to connect to the server. Check your connection and try again.";
         status.className = "access-status is-error";
       } finally {
         button.disabled = false;
-        buttonLabel.textContent = "Validar y descargar";
+        buttonLabel.textContent = "Validate and download";
       }
     });
   </script>
