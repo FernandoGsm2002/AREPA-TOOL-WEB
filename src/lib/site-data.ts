@@ -498,7 +498,7 @@ export const resellers: Reseller[] = [
     role: "reseller",
     phone: "+51 918 396 933",
     links: [
-      { icon: "globe", href: "https://kattgsm.com/" },
+      { icon: "globe", href: "https://kattunlock-gsm.com/" },
       { icon: "whatsapp", href: "https://wa.me/51918396933" },
       { icon: "telegram", href: "https://t.me/kattgsm" },
     ],
