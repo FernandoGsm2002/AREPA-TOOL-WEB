@@ -1,0 +1,18 @@
+---
+import AccessPage from "@/components/kg/AccessPage.astro";
+const apiBase = import.meta.env.PUBLIC_ARPKNXGUARD_TEST_API_URL || "https://api2.arepatool.com/api/arpknxguard2";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090c" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>ARPKNXGUARD TEST · ArepaTool</title>
+    <link rel="icon" type="image/png" href="/arpknxguard/icon.png" />
+  </head>
+  <AccessPage test apiBase={apiBase} />
+</html>

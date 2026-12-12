@@ -5,14 +5,21 @@ import "@/styles/kg-access.css";
 
 interface Props {
   premium?: boolean;
+  test?: boolean;
   apiBase: string;
 }
 
-const { premium = false, apiBase } = Astro.props;
-const productName = premium ? "ARPKNXGUARD PREMIUM" : "ARPKNXGUARD";
-const downloadName = premium ? "ARPKNXGUARD_PREMIUM.apk" : "ARPKNXGUARD.apk";
+const { premium = false, test = false, apiBase } = Astro.props;
+const productName = test ? "ARPKNXGUARD TEST" : premium ? "ARPKNXGUARD PREMIUM" : "ARPKNXGUARD";
+const downloadName = test ? "ARPKNXGUARD2.apk" : premium ? "ARPKNXGUARD_PREMIUM.apk" : "ARPKNXGUARD.apk";
 const playProtectIntent = "intent://com.google.android.gsf.login.LoginActivity/#Intent;scheme=android-app;end";
-const metrics = premium
+const metrics = test
+  ? [
+      ["Method", "KG2 framework"],
+      ["Compatibility", "Non-KG30 · Android 15–16"],
+      ["Protection", "Persistent guardian"],
+    ]
+  : premium
   ? [
       ["Method", "KG30 Premium"],
       ["Compatibility", "Up to Android 17"],
@@ -33,8 +40,9 @@ const metrics = premium
         <span>{productName}</span>
       </div>
       <nav class="access-product-switch" aria-label="Seleccionar producto">
-        <a href="/kg" class={!premium ? "is-active" : undefined}>Normal</a>
-        <a href="/kgpre" class={premium ? "is-active" : undefined}>Premium</a>
+        <a href="/kg" class={!premium && !test ? "is-active" : undefined}>Normal</a>
+        <a href="/kgpre" class={premium && !test ? "is-active" : undefined}>Premium</a>
+        <a href="/kgtst" class={test ? "is-active" : undefined}>Test</a>
       </nav>
     </header>
 
@@ -45,7 +53,9 @@ const metrics = premium
           Samsung · ArepaTool
         </div>
         <h1 id="page-title">Activate <span>this device.</span></h1>
-        <p>{premium
+        <p>{test
+          ? "Test build for non-KG30 Samsung devices. It neutralizes the framework lock without changing the TA state and keeps a persistent guardian."
+          : premium
           ? "Premium is a solution for KG 3.0 (KG10) devices with camera and notification issues."
           : "The code is linked to the SN, so you will not need to buy another one if it fails."}</p>
         <div class="access-metrics">
@@ -125,7 +135,7 @@ const metrics = premium
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
         Keep the phone connected to <strong>Wi-Fi</strong>
       </span>
-      <span>{premium ? "Premium · /kgpre" : "Normal · /kg"}</span>
+      <span>{test ? "Test · /kgtst" : premium ? "Premium · /kgpre" : "Normal · /kg"}</span>
     </footer>
 
     <aside class="access-promo" aria-label="Code and support links">
@@ -140,7 +150,7 @@ const metrics = premium
     </aside>
   </main>
 
-  <script define:vars={{ apiBase, premium }}>
+  <script define:vars={{ apiBase, premium, test }}>
     const main = document.querySelector("main");
     const form = document.getElementById("authorize-form");
     const input = document.getElementById("ticket-code");
@@ -151,7 +161,7 @@ const metrics = premium
     const downloadLink = document.getElementById("download-link");
     const normalizedApiBase = apiBase.replace(/\/$/, "");
     const apiOrigin = new URL(normalizedApiBase).origin;
-    const downloadPattern = new RegExp(`^${premium ? "/api/arpknxguard-premium" : "/api/arpknxguard"}/download/[A-Za-z0-9_-]{43}$`);
+    const downloadPattern = new RegExp(`^${test ? "/api/arpknxguard2" : premium ? "/api/arpknxguard-premium" : "/api/arpknxguard"}/download/[A-Za-z0-9_-]{43}$`);
     const messages = {
       CODE_INVALID: "The code is invalid. Check it and try again.",
       CODE_EXPIRED: "The code has expired. Generate a new one in ArepaTool.",
