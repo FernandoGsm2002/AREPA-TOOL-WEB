@@ -17,7 +17,8 @@ export default function ArpKnxGuardAdmin() {
   const [copied, setCopied] = useState("");
   const [creditCost, setCreditCost] = useState("0");
   const [premiumCreditCost, setPremiumCreditCost] = useState("0");
-  const [product, setProduct] = useState<"NORMAL" | "PREMIUM">("NORMAL");
+  const [stableCreditCost, setStableCreditCost] = useState("0");
+  const [product, setProduct] = useState<"NORMAL" | "PREMIUM" | "STABLE">("NORMAL");
   const [costBusy, setCostBusy] = useState(false);
   const [costNotice, setCostNotice] = useState("");
 
@@ -36,11 +37,21 @@ export default function ArpKnxGuardAdmin() {
         }
       })
       .catch(() => {});
+    webApiFetch("/api/arpknxguard2/admin/settings/get")
+      .then(result => {
+        if (result?.success && typeof result.creditCost === "number") {
+          setStableCreditCost(String(result.creditCost));
+        }
+      })
+      .catch(() => {});
   }, []);
 
-  const apiBase = product === "PREMIUM" ? "/api/arpknxguard-premium" : "/api/arpknxguard";
-  const activeCreditCost = product === "PREMIUM" ? premiumCreditCost : creditCost;
-  const setActiveCreditCost = product === "PREMIUM" ? setPremiumCreditCost : setCreditCost;
+  const apiBase = product === "PREMIUM" ? "/api/arpknxguard-premium"
+    : product === "STABLE" ? "/api/arpknxguard2" : "/api/arpknxguard";
+  const activeCreditCost = product === "PREMIUM" ? premiumCreditCost
+    : product === "STABLE" ? stableCreditCost : creditCost;
+  const setActiveCreditCost = product === "PREMIUM" ? setPremiumCreditCost
+    : product === "STABLE" ? setStableCreditCost : setCreditCost;
 
   const saveCost = async () => {
     if (costBusy) return;
@@ -89,10 +100,10 @@ export default function ArpKnxGuardAdmin() {
 
   return <section className="max-w-2xl space-y-5">
     <div className="border-border/70 bg-card flex gap-2 rounded-xl border p-2">
-      {(["NORMAL", "PREMIUM"] as const).map(value => <Button
+      {(["NORMAL", "STABLE", "PREMIUM"] as const).map(value => <Button
         key={value} type="button" variant={product === value ? "default" : "ghost"} className="flex-1"
         onClick={() => { setProduct(value); setTicket(null); setNotice(""); }}>
-        {value === "NORMAL" ? "ARPKNXGUARD" : "ARPKNXGUARD PREMIUM"}
+        {value === "NORMAL" ? "ANDROID 14" : value === "STABLE" ? "ANDROID 15/16 STABLE" : "KG10 PREMIUM"}
       </Button>)}
     </div>
 
@@ -100,7 +111,7 @@ export default function ArpKnxGuardAdmin() {
       <div className="flex items-center gap-3">
         <div className="bg-primary/10 text-primary flex size-11 items-center justify-center rounded-xl"><ShieldCheck className="size-5" /></div>
         <div><h2 className="font-display text-lg font-semibold">Código manual</h2>
-          <p className="text-muted-foreground mt-1 text-sm">Genera un acceso para descargar y ejecutar {product === "PREMIUM" ? "ARPKNXGUARD PREMIUM" : "ARPKNXGUARD"}.</p></div>
+          <p className="text-muted-foreground mt-1 text-sm">Genera un acceso para descargar y ejecutar {product === "PREMIUM" ? "ARPKNXGUARD PREMIUM" : product === "STABLE" ? "ARPKNXGUARD STABLE" : "ARPKNXGUARD"}.</p></div>
       </div>
       <Button className="mt-6" onClick={() => void generate()} disabled={busy}>
         {busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}
