@@ -6,7 +6,7 @@ import { modalCopy, type Locale } from "@/lib/i18n";
 export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }) {
   const [open, setOpen] = useState(true);
   const copy = modalCopy[locale];
-  const reopenLabel = locale === "es" ? "Novedades 3.0.8" : locale === "pt-br" ? "Novidades 3.0.8" : "What’s new in 3.0.8";
+  const reopenLabel = locale === "es" ? "Novedades 3.1.11" : locale === "pt-br" ? "Novidades 3.1.11" : "What’s new in 3.1.11";
 
   return (
     <>
@@ -23,7 +23,7 @@ export default function UpdateLaunchModal({ locale = "es" }: { locale?: Locale }
             </button>
           </DialogClose>
           <img
-            src="/pngs/arepatool-v3.0.8-update.png"
+            src="/pngs/arepatool-v3.1.11-update.png"
             alt={copy.updateTitle}
             width={1024}
             height={1536}

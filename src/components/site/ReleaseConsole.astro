@@ -10,19 +10,19 @@ const nextRelease = changelog.findIndex((line, index) => index > 0 && line.type 
 const releaseLines = nextRelease < 0 ? changelog : changelog.slice(0, nextRelease);
 const highlights = {
   es: [
-    { title: 'HONOR', mode: 'Repair IMEI original · ADB', models: 'X5 · X5b · X5c · X5d · X6 · X6a · X6b · X6c · X6e · X7a · X7e y variantes Plus / s' },
-    { title: 'Infinix · TECNO · itel', mode: 'Remove Security Plugin · ADB', models: '14 dispositivos probados · Android 14, 15 y 16' },
-    { title: 'arpknxGuard', mode: 'Bypass KG Locked', models: 'Modelos Samsung Galaxy A, M, S y Tab probados' },
+    { title: 'Unisoc · Infinix / TECNO / itel', mode: 'Nuevo método para parches de seguridad recientes', models: 'Smart 10 · GO 1 · GO 2 · GO 3 y más · ADB · Security Plugin · TECNO ID (DIAG)' },
+    { title: 'MediaTek · Infinix / TECNO / itel', mode: 'Security Plugin vía ADB', models: 'Método renovado para corregir relocks · TECNO ID (META)' },
+    { title: 'Samsung KG', mode: 'Métodos 1 y 2 · corrección de relock', models: 'Probado en Android 15, 16 y 17' },
   ],
   en: [
-    { title: 'HONOR', mode: 'Original IMEI repair · ADB', models: 'X5 · X5b · X5c · X5d · X6 · X6a · X6b · X6c · X6e · X7a · X7e and Plus / s variants' },
-    { title: 'Infinix · TECNO · itel', mode: 'Remove Security Plugin · ADB', models: '14 tested devices · Android 14, 15 and 16' },
-    { title: 'arpknxGuard', mode: 'Bypass KG Locked', models: 'Tested Samsung Galaxy A, M, S and Tab models' },
+    { title: 'Unisoc · Infinix / TECNO / itel', mode: 'New method for higher security patches', models: 'Smart 10 · GO 1 · GO 2 · GO 3 and more · ADB · Security Plugin · TECNO ID (DIAG)' },
+    { title: 'MediaTek · Infinix / TECNO / itel', mode: 'Security Plugin via ADB', models: 'Renewed method to fix relocks · TECNO ID (META)' },
+    { title: 'Samsung KG', mode: 'Methods 1 and 2 · relock fix', models: 'Tested on Android 15, 16 and 17' },
   ],
   'pt-br': [
-    { title: 'HONOR', mode: 'Reparo do IMEI original · ADB', models: 'X5 · X5b · X5c · X5d · X6 · X6a · X6b · X6c · X6e · X7a · X7e e variantes Plus / s' },
-    { title: 'Infinix · TECNO · itel', mode: 'Remove Security Plugin · ADB', models: '14 aparelhos testados · Android 14, 15 e 16' },
-    { title: 'arpknxGuard', mode: 'Bypass KG Locked', models: 'Modelos Samsung Galaxy A, M, S e Tab testados' },
+    { title: 'Unisoc · Infinix / TECNO / itel', mode: 'Novo método para patches de segurança recentes', models: 'Smart 10 · GO 1 · GO 2 · GO 3 e mais · ADB · Security Plugin · TECNO ID (DIAG)' },
+    { title: 'MediaTek · Infinix / TECNO / itel', mode: 'Security Plugin via ADB', models: 'Método renovado para corrigir relocks · TECNO ID (META)' },
+    { title: 'Samsung KG', mode: 'Métodos 1 e 2 · correção de relock', models: 'Testado no Android 15, 16 e 17' },
   ],
 }[locale];
 ---
@@ -33,7 +33,7 @@ const highlights = {
       <a class="marketing-text-link" href={localizedPath(locale, '/updates')}>{copy.releaseAction}<ArrowRight size={17} /></a>
     </div>
     <div class="release-showcase__content">
-      <div class="release-showcase__version"><strong>ArepaTool v3.0.8</strong><time datetime="2026-12-05">05.12.2026</time></div>
+      <div class="release-showcase__version"><strong>ArepaTool v3.1.11</strong><time datetime="2026-12-15">15.12.2026</time></div>
       {highlights.map((item) => <div><h3>{item.title}<span>{item.mode}</span></h3><p>{item.models}</p></div>)}
       <details class="release-notes"><summary>{copy.releaseDetails}<ChevronDown size={18} /></summary>
         <div>{releaseLines.map(line => line.type === 'blank' ? <br /> : line.type === 'h1' || line.type === 'h2' ? <h4>{line.text.replace(/^#\s*/, '')}</h4> : <p>{line.text}</p>)}</div>
