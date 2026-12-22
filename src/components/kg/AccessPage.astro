@@ -23,7 +23,7 @@ const metrics = premium2
   : test
   ? [
       ["Method", "KG2 framework"],
-      ["Compatibility", "Non-KG30 · Android 15–16"],
+      ["Compatibility", "KG30 and non-KG30 · Android 15–17"],
       ["Protection", "Persistent guardian"],
     ]
   : premium
@@ -64,7 +64,7 @@ const metrics = premium2
         <p>{premium2
           ? "Isolated KG30 test build with ADB recovery and read-only phone policy diagnostics."
           : test
-          ? "Test build for non-KG30 Samsung devices. It neutralizes the framework lock without changing the TA state and keeps a persistent guardian."
+          ? "Test build for KG30 and non-KG30 Samsung devices with Android 15–17. It neutralizes the framework lock without changing the TA state and keeps a persistent guardian."
           : premium
           ? "Premium is a solution for KG 3.0 (KG10) devices with camera and notification issues."
           : "The code is linked to the SN, so you will not need to buy another one if it fails."}</p>
