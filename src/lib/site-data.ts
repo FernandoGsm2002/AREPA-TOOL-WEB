@@ -463,10 +463,10 @@ export const resellers: Reseller[] = [
     paymentMethods: ["binance", "paypal", "yape"],
     role: "distributor",
     owner: true,
-    phone: "+1 (208) 757-3915",
+    phone: "+57 314 822 7769",
     links: [
       { icon: "globe", href: "https://foxunlockers.com/" },
-      { icon: "whatsapp", href: "https://wa.me/12087573915" },
+      { icon: "whatsapp", href: "https://wa.me/573148227769" },
     ],
   },
   {
