@@ -4,6 +4,7 @@ import '../styles/marketing.css';
 import '../styles/application.css';
 import { marketingCopy } from '@/lib/marketing-copy';
 import { localeFromPath, type Locale } from "@/lib/i18n";
+import Snowfall from "@/components/site/Snowfall.astro";
 
 interface Props {
   title: string;
@@ -34,12 +35,12 @@ const { title, description, locale = localeFromPath(Astro.url.pathname), marketi
     <meta property="og:url" content="https://www.arepatool.com/" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://www.arepatool.com/pngs/arepatool-v3.1.11-update.png" />
+    <meta property="og:image" content="https://www.arepatool.com/pngs/arepatool-v3.1.12-update.png" />
 
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content="https://www.arepatool.com/pngs/arepatool-v3.1.11-update.png" />
+    <meta property="twitter:image" content="https://www.arepatool.com/pngs/arepatool-v3.1.12-update.png" />
 
     <link rel="icon" type="image/x-icon" href="/pngs/logo.ico" />
 
@@ -55,5 +56,6 @@ const { title, description, locale = localeFromPath(Astro.url.pathname), marketi
   <body class:list={["site-body bg-background text-foreground font-sans antialiased", marketing ? "marketing-site" : "app-site"]}>
     {marketing && <a class="skip-link" href="#main-content">{marketingCopy[locale].skip}</a>}
     <slot />
+    {marketing && <Snowfall />}
   </body>
 </html>

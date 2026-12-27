@@ -1,0 +1,53 @@
+---
+// A quiet seasonal layer for public pages. It never intercepts clicks or focus.
+const flakes = Array.from({ length: 18 }, (_, index) => ({
+  left: `${(index * 37 + 11) % 100}%`,
+  size: `${0.65 + (index % 4) * 0.15}rem`,
+  duration: `${18 + (index % 5) * 3}s`,
+  delay: `-${(index * 7) % 25}s`,
+  drift: `${index % 2 === 0 ? 3 + index % 5 : -(3 + index % 5)}vw`,
+  opacity: `${0.18 + (index % 3) * 0.07}`,
+}));
+---
+
+<div class="site-snowfall" aria-hidden="true">
+  {flakes.map((flake) => (
+    <span
+      class="site-snowfall__flake"
+      style={`--left:${flake.left};--size:${flake.size};--duration:${flake.duration};--delay:${flake.delay};--drift:${flake.drift};--flake-opacity:${flake.opacity}`}
+    >❄︎</span>
+  ))}
+</div>
+
+<style>
+  .site-snowfall {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .site-snowfall__flake {
+    position: absolute;
+    top: -2rem;
+    left: var(--left);
+    color: #dcecff;
+    font-size: var(--size);
+    line-height: 1;
+    text-shadow: 0 0 9px rgb(179 217 255 / 45%);
+    animation: snowfall var(--duration) linear var(--delay) infinite;
+    will-change: transform;
+  }
+
+  @keyframes snowfall {
+    0% { transform: translate3d(0, -2rem, 0); opacity: 0; }
+    12%, 88% { opacity: var(--flake-opacity); }
+    100% { transform: translate3d(var(--drift), calc(100vh + 4rem), 0); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-snowfall { display: none; }
+  }
+</style>

@@ -51,9 +51,9 @@ export const localeCopy = {
       action: "Inicia sesión y ve a Descargas",
     },
     hero: {
-      kicker: "🚀 AREPATOOL v3.1.11",
+      kicker: "🚀 AREPATOOL v3.1.12",
       titleAccent: "Herramienta profesional para ti.",
-      description: "Nuevos métodos Unisoc y MediaTek para Infinix, TECNO e itel, y mejoras de Samsung KG probadas en Android 15, 16 y 17.",
+      description: "Interfaz más sencilla, nuevas utilidades para OPPO, Pixel FRP 2026 y Motorola G06/G06 Power vía ADB.",
       platform: "Windows",
       license: "Licencia protegida",
       licenseCta: "Ver licencia",
@@ -62,7 +62,7 @@ export const localeCopy = {
       tagline: "Compatible con marcas modernas del mercado",
       mascotAlt: "Mascota de ArepaTool trabajando en un equipo Windows",
     },
-    release: { kicker: "YA DISPONIBLE", whatsNew: "15/12/2026 · ArepaTool v3.1.11", stable: "actual" },
+    release: { kicker: "YA DISPONIBLE", whatsNew: "27/12/2026 · ArepaTool v3.1.12", stable: "actual" },
     pricing: {
       kicker: "Licencias ArepaTool",
       title: "Elige tu plan",
@@ -168,8 +168,8 @@ export const localeCopy = {
       register: "Sign up",
     },
     announcement: { aria: "Xiaomi Sideload FRP Auth", label: "Xiaomi", text: "Xiaomi Sideload FRP Auth", brands: "Mi Assistant Mode", action: "Log in to open Downloads" },
-    hero: { kicker: "🚀 AREPATOOL v3.1.11", titleAccent: "Season’s new service methods.", description: "New Unisoc and MediaTek methods for Infinix, TECNO and itel, plus Samsung KG improvements tested on Android 15, 16 and 17.", platform: "Windows", license: "Protected license", licenseCta: "View license", downloadCta: "Download latest version", proofLabel: "Core modules", tagline: "More device support for the season", mascotAlt: "Christmas ArepaTool mascot working on a Windows computer" },
-    release: { kicker: "NOW AVAILABLE", whatsNew: "12/15/2026 · ArepaTool v3.1.11", stable: "current" },
+    hero: { kicker: "🚀 AREPATOOL v3.1.12", titleAccent: "A simpler workspace for your next job.", description: "A simpler interface, new OPPO utilities, Pixel FRP 2026 and Motorola G06/G06 Power operations via ADB.", platform: "Windows", license: "Protected license", licenseCta: "View license", downloadCta: "Download latest version", proofLabel: "Core modules", tagline: "More device support for the season", mascotAlt: "Christmas ArepaTool mascot working on a Windows computer" },
+    release: { kicker: "NOW AVAILABLE", whatsNew: "12/27/2026 · ArepaTool v3.1.12", stable: "current" },
     pricing: { kicker: "ArepaTool licensing", title: "Choose your plan", description: "Our updates are always free. Access every release with an active ArepaTool license.", popular: "Popular", price: "Price /", buyNow: "Buy Now", reseller: "Buy From Resellers", plans: [
       { eyebrow: "ArepaTool Credits", name: "Service credit", duration: "1 credit", price: "1.x", description: "1 credit = 1.x USDT for supported services." },
       { eyebrow: "ArepaTool Pro", name: "Professional", duration: "3 months", price: "1x", description: "Professional access for your workshop." },
@@ -192,8 +192,8 @@ export const localeCopy = {
     language: "Idioma",
     nav: { home: "Início", models: "Modelos compatíveis", updates: "Atualizações", features: "Recursos", tutorials: "Tutoriais", instructions: "Manuais", pricing: "Preços", resellers: "Revendedores", whatsapp: "Grupo do WhatsApp", login: "Entrar", register: "Criar conta" },
     announcement: { aria: "Xiaomi Sideload FRP Auth", label: "Xiaomi", text: "Xiaomi Sideload FRP Auth", brands: "Mi Assistant Mode", action: "Entre para abrir os Downloads" },
-    hero: { kicker: "🚀 AREPATOOL v3.1.11", titleAccent: "Novos métodos para esta temporada.", description: "Novos métodos Unisoc e MediaTek para Infinix, TECNO e itel, além de melhorias Samsung KG testadas no Android 15, 16 e 17.", platform: "Windows", license: "Licença protegida", licenseCta: "Ver licença", downloadCta: "Baixar versão atual", proofLabel: "Módulos principais", tagline: "Mais suporte a aparelhos nesta temporada", mascotAlt: "Mascote natalino da ArepaTool trabalhando em um computador Windows" },
-    release: { kicker: "JÁ DISPONÍVEL", whatsNew: "15/12/2026 · ArepaTool v3.1.11", stable: "atual" },
+    hero: { kicker: "🚀 AREPATOOL v3.1.12", titleAccent: "Uma interface mais simples para o seu trabalho.", description: "Interface mais simples, novas utilidades OPPO, Pixel FRP 2026 e operações Motorola G06/G06 Power via ADB.", platform: "Windows", license: "Licença protegida", licenseCta: "Ver licença", downloadCta: "Baixar versão atual", proofLabel: "Módulos principais", tagline: "Mais suporte a aparelhos nesta temporada", mascotAlt: "Mascote natalino da ArepaTool trabalhando em um computador Windows" },
+    release: { kicker: "JÁ DISPONÍVEL", whatsNew: "27/12/2026 · ArepaTool v3.1.12", stable: "atual" },
     pricing: { kicker: "Licenciamento ArepaTool", title: "Escolha seu plano", description: "Nossas atualizações são sempre gratuitas. Acesse cada versão com uma licença ArepaTool ativa.", popular: "Popular", price: "Preço /", buyNow: "Comprar agora", reseller: "Comprar com revendedores", plans: [
       { eyebrow: "ArepaTool Credits", name: "Crédito de serviço", duration: "1 crédito", price: "1.x", description: "1 crédito = 1.x USDT para serviços compatíveis." },
       { eyebrow: "ArepaTool Pro", name: "Profissional", duration: "3 meses", price: "1x", description: "Acesso profissional para sua oficina." },
@@ -288,11 +288,11 @@ export const modalCopy: Record<Locale, {
   updateTitle: string;
 }> = {
   es: {
-    downloadTitle: "Descargar versión publicada", accessConfirmed: "Descarga disponible. El enlace se genera desde el servidor.", newVersion: "Versión publicada", downloadNow: "Descargar ahora", joinOfficial: "Unirme al grupo oficial", verifyDescription: "Descarga disponible sin usuario ni correo.", identifierPlaceholder: "Usuario o correo registrado", verifyButton: "Verificar y continuar", whatsappTitle: "Acceso al Grupo Oficial", whatsappSuccess: "¡Tu correo tiene acceso! Únete al grupo oficial.", whatsappDescription: "Ingresa tu correo registrado para obtener el link del grupo de WhatsApp.", whatsappButton: "Verificar Acceso", updateTitle: "ArepaTool v3.1.11 — Ya disponible" },
+    downloadTitle: "Descargar versión publicada", accessConfirmed: "Descarga disponible. El enlace se genera desde el servidor.", newVersion: "Versión publicada", downloadNow: "Descargar ahora", joinOfficial: "Unirme al grupo oficial", verifyDescription: "Descarga disponible sin usuario ni correo.", identifierPlaceholder: "Usuario o correo registrado", verifyButton: "Verificar y continuar", whatsappTitle: "Acceso al Grupo Oficial", whatsappSuccess: "¡Tu correo tiene acceso! Únete al grupo oficial.", whatsappDescription: "Ingresa tu correo registrado para obtener el link del grupo de WhatsApp.", whatsappButton: "Verificar Acceso", updateTitle: "ArepaTool v3.1.12 — Ya disponible" },
   en: {
-    downloadTitle: "Download published version", accessConfirmed: "Download available. The link is generated from the server.", newVersion: "Published version", downloadNow: "Download now", joinOfficial: "Join official group", verifyDescription: "Download available without a username or email.", identifierPlaceholder: "Registered username or email", verifyButton: "Verify and continue", whatsappTitle: "Official group access", whatsappSuccess: "Your email has access. Join the official group.", whatsappDescription: "Enter your registered email to get the WhatsApp group link.", whatsappButton: "Verify access", updateTitle: "ArepaTool v3.1.11 — Now available" },
+    downloadTitle: "Download published version", accessConfirmed: "Download available. The link is generated from the server.", newVersion: "Published version", downloadNow: "Download now", joinOfficial: "Join official group", verifyDescription: "Download available without a username or email.", identifierPlaceholder: "Registered username or email", verifyButton: "Verify and continue", whatsappTitle: "Official group access", whatsappSuccess: "Your email has access. Join the official group.", whatsappDescription: "Enter your registered email to get the WhatsApp group link.", whatsappButton: "Verify access", updateTitle: "ArepaTool v3.1.12 — Now available" },
   "pt-br": {
-    downloadTitle: "Baixar versão publicada", accessConfirmed: "Download disponível. O link é gerado pelo servidor.", newVersion: "Versão publicada", downloadNow: "Baixar agora", joinOfficial: "Entrar no grupo oficial", verifyDescription: "Download disponível sem usuário ou e-mail.", identifierPlaceholder: "Usuário ou e-mail cadastrado", verifyButton: "Verificar e continuar", whatsappTitle: "Acesso ao Grupo Oficial", whatsappSuccess: "Seu e-mail tem acesso. Entre no grupo oficial.", whatsappDescription: "Digite seu e-mail cadastrado para obter o link do grupo do WhatsApp.", whatsappButton: "Verificar acesso", updateTitle: "ArepaTool v3.1.11 — Já disponível" },
+    downloadTitle: "Baixar versão publicada", accessConfirmed: "Download disponível. O link é gerado pelo servidor.", newVersion: "Versão publicada", downloadNow: "Baixar agora", joinOfficial: "Entrar no grupo oficial", verifyDescription: "Download disponível sem usuário ou e-mail.", identifierPlaceholder: "Usuário ou e-mail cadastrado", verifyButton: "Verificar e continuar", whatsappTitle: "Acesso ao Grupo Oficial", whatsappSuccess: "Seu e-mail tem acesso. Entre no grupo oficial.", whatsappDescription: "Digite seu e-mail cadastrado para obter o link do grupo do WhatsApp.", whatsappButton: "Verificar acesso", updateTitle: "ArepaTool v3.1.12 — Já disponível" },
 };
 
 export function getLocaleCopy(locale: Locale) {
