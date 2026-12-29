@@ -26,6 +26,11 @@ const memories = [
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <audio id="our-song" src="/feliz29miamor/nuestra-cancion.mp3" preload="auto" loop autoplay></audio>
+    <button class="music-button" id="music-button" type="button" aria-label="Reproducir nuestra canción" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span class="music-label" id="music-label">Escuchar nuestra canción</span>
+    </button>
     <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
     <div class="ambient ambient-one" aria-hidden="true"></div>
     <div class="ambient ambient-two" aria-hidden="true"></div>
@@ -163,6 +168,33 @@ const memories = [
         if (envelopeHint) envelopeHint.innerHTML = isOpen ? 'Toca para abrir mi carta <span aria-hidden="true">↑</span>' : 'Toca para cerrar la carta <span aria-hidden="true">↑</span>';
         if (!isOpen) window.setTimeout(() => letterContent?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300);
       });
+
+      const song = document.getElementById('our-song');
+      const musicButton = document.getElementById('music-button');
+      const musicLabel = document.getElementById('music-label');
+      const setMusicState = (playing) => {
+        musicButton?.setAttribute('aria-pressed', String(playing));
+        musicButton?.setAttribute('aria-label', playing ? 'Pausar nuestra canción' : 'Reproducir nuestra canción');
+        if (musicLabel) musicLabel.textContent = playing ? 'Pausar nuestra canción' : 'Escuchar nuestra canción';
+      };
+      const tryPlay = () => {
+        if (!(song instanceof HTMLAudioElement) || !song.paused) return;
+        song.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
+      };
+      if (song instanceof HTMLAudioElement) {
+        song.addEventListener('play', () => setMusicState(true));
+        song.addEventListener('pause', () => setMusicState(false));
+        musicButton?.addEventListener('click', (event) => {
+          event.stopPropagation();
+          if (song.paused) tryPlay(); else song.pause();
+        });
+        window.addEventListener('pointerdown', (event) => {
+          if (event.target instanceof Node && musicButton?.contains(event.target)) return;
+          tryPlay();
+        }, { once: true });
+        window.addEventListener('keydown', tryPlay, { once: true });
+        tryPlay();
+      }
     </script>
   </body>
 </html>
@@ -174,4 +206,5 @@ const memories = [
   @media(max-width:700px){.topbar{padding:18px 22px}.topbar-note{display:none}.topbar-link{font-size:10px}.brand{font-size:24px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:50px 24px 100px;gap:30px}.hero-copy{padding:0}.hero h1{white-space:normal;font-size:clamp(64px,15vw,93px);margin:20px 0}.hero-copy>p{font-size:17px}.hero-actions{margin-top:28px;gap:20px}.primary-link{padding:15px 18px}.hero-scribble{margin:27px 0 0;font-size:20px}.hero-image-wrap{width:88%;max-width:460px;margin:4px auto 38px}.hero-image-frame{aspect-ratio:4/4.6}.photo-stamp{left:-8%}.photo-caption{bottom:-15px;right:-7%;max-width:80%;font-size:15px}.scroll-cue{left:24px;bottom:23px}.intro{padding-top:85px;padding-bottom:80px}.intro-grid{display:block;margin-top:25px}.intro h2,.section-heading h2,.letter-intro h2{font-size:clamp(42px,10vw,62px)}.intro-text{padding-top:18px}.intro-text p{font-size:16px;line-height:1.8}.divider{margin-top:60px}.section-heading{display:block;margin-bottom:40px}.section-heading>p{margin-top:20px}.memories{padding-bottom:100px}.memory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.memory-card:nth-child(n){grid-column:auto;margin-top:0;transform:rotate(0)}.memory-card:nth-child(2n){transform:rotate(3deg);margin-top:40px}.memory-card:nth-child(2n+1){transform:rotate(-3deg)}.memory-card:nth-child(9){grid-column:1/span 2;width:75%;justify-self:center}.memory-card{padding:6px 6px 0}.memory-card figcaption{font-size:11px;white-space:normal;min-height:55px;padding:9px 3px}.caption-heart{display:none}.memory-photo{aspect-ratio:4/5}.promise-inner{padding:95px 25px 105px}.promise h2{font-size:clamp(38px,9vw,55px)}.promise p{font-size:16px;line-height:1.8}.video-section{padding-top:95px;padding-bottom:95px}.video-grid{grid-template-columns:1fr;gap:24px}.video-card video{max-height:500px}.video-card:nth-child(2) video{max-height:600px}.letter-section{padding:90px 20px 110px}.envelope-stage{margin-top:55px}.letter-reveal[aria-hidden=false]{margin-top:55px}.letter-paper p{font-size:16px;line-height:1.8}.letter-paper h3{margin-top:45px}.letter-top{font-size:8px}.closing{padding:70px 24px 90px}.closing p{font-size:19px}.closing strong{font-size:clamp(50px,12vw,75px)}}
   @media(max-width:390px){.hero-actions{display:block}.quiet-link{display:inline-block;margin-top:20px}.memory-grid{gap:18px 12px}.memory-card figcaption{font-size:10px}.section-number{font-size:10px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;filter:none;translate:none}}
+  .music-button{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:11px;border:1px solid #ead0d6;background:#fffaf4f2;color:var(--wine);border-radius:99px;padding:10px 16px 10px 10px;box-shadow:0 14px 35px #3d27312b;backdrop-filter:blur(14px);font:700 11px var(--sans);letter-spacing:.02em;cursor:pointer;transition:transform .2s,background .2s}.music-button:hover{transform:translateY(-3px);background:white}.music-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--wine);color:white;font-size:17px}.music-button[aria-pressed=true] .music-icon{animation:music-pulse 2s ease-in-out infinite}@keyframes music-pulse{50%{box-shadow:0 0 0 6px #8e405b2e}}@media(max-width:700px){.music-button{right:12px;bottom:12px;padding:8px 12px 8px 8px;font-size:10px}.music-icon{width:27px;height:27px}}@media(prefers-reduced-motion:reduce){.music-button[aria-pressed=true] .music-icon{animation:none}}
 </style>
